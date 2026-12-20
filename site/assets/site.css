@@ -198,7 +198,7 @@ nav.main a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(-
 .menu nav a:hover{background:var(--surface)}
 .menu nav a[aria-current="page"]{font-weight:600;box-shadow:inset 3px 0 0 var(--window)}
 
-.crumbs{font-family:var(--f-mono);font-size:var(--t-1);color:var(--muted);padding-top:var(--s4)}
+.crumbs{font-family:var(--f-mono);font-size:var(--t-1);color:var(--muted);padding-top:var(--s4);max-width:none}
 .crumbs a{color:var(--muted)}
 .page-head{padding-block:var(--s5) var(--s5);border-bottom:2px solid var(--ink)}
 .page-head h1{font-size:var(--t3);max-width:22ch}
@@ -385,3 +385,4 @@ footer a{color:var(--muted)}
   .row-i .kind,.row-i>div:nth-child(2){grid-row:auto}
   .cmd{flex-wrap:wrap}
 }
+.aside-card .cmd{flex-wrap:wrap;overflow:visible}.aside-card .cmd code{white-space:normal;overflow-wrap:anywhere}
