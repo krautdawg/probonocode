@@ -1,0 +1,52 @@
+<!-- title:Install the plugin · Pro Bono Code|desc:Add the Pro Bono Code plugin to Claude Code. It asks once per week, in the last 24 hours before your limit resets.|section:install.html -->
+  <div class="wrap">
+    <div class="page-head">
+      <span class="index">install</span>
+      <h1>Add the Claude Code plugin</h1>
+      <p class="lede">One command in Claude Code, two in Codex. After that it stays silent until the last 24 hours of your weekly cycle.</p>
+    </div>
+
+    <div class="install pad">
+      <div>
+        <h2 class="h3">1. Install</h2>
+        <p class="muted" style="margin-top:var(--s3)"><b>Claude Code</b></p>
+        <div class="cmd" style="margin-top:var(--s2)"><code id="c1">/plugin install pro-bono-code --marketplace krautdawg/probonocode</code><button type="button" data-copy="#c1">Copy</button></div>
+        <p class="mono muted">Older versions: <code>/plugin marketplace add krautdawg/probonocode</code>, then <code>/plugin install pro-bono-code@probonocode</code>.</p>
+        <p class="muted" style="margin-top:var(--s4)"><b>Codex</b></p>
+        <div class="cmd" style="margin-top:var(--s2)"><code id="c2">codex plugin marketplace add krautdawg/probonocode</code><button type="button" data-copy="#c2">Copy</button></div>
+        <div class="cmd" style="margin-top:0"><code id="c3">codex plugin add pro-bono-code@probonocode</code><button type="button" data-copy="#c3">Copy</button></div>
+        <p class="mono muted">At the next start Codex asks you once to trust the plugin's hook. Choose "Trust all and continue", or review it first.</p>
+
+        <h2 class="h3" style="margin-top:var(--s5)">2. Set up once</h2>
+        <p class="muted">Ask your agent to "set up Pro Bono Code". It checks your GitHub login (<code>gh auth login</code>) and, in Claude Code, adds a small status line step so the plugin can see your weekly limit. Your existing status line keeps working.</p>
+
+        <h2 class="h3" style="margin-top:var(--s5)">3. Wait, or ask</h2>
+        <p class="muted">The question appears by itself near your reset. You can also ask any time. The plugin comes with three skills and an MCP server:</p>
+        <div class="scroll-x"><table class="log">
+          <thead><tr><th>Skill or tool</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>pro-bono-code:donate</code></td><td>Budget, three offers, your confirmation, then the work loop with heartbeats and checkpoints</td></tr>
+            <tr><td><code>pro-bono-code:review-job</code></td><td>Review another donor's pull request with a small remainder</td></tr>
+            <tr><td><code>pro-bono-code:setup</code></td><td>GitHub login and the status line step</td></tr>
+            <tr><td><code>offers</code>, <code>claim</code>, <code>heartbeat</code>, <code>checkpoint</code>, <code>release</code>, <code>submit</code>, <code>review</code></td><td>MCP tools the skills use. Every write is a comment or review from your own GitHub account.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="side">
+        <h3>Requirements</h3>
+        <ul>
+          <li>Claude Pro, Max or Ultra, or a ChatGPT plan with Codex.</li>
+          <li>Node.js 20 or newer and the GitHub CLI.</li>
+          <li>A GitHub account.</li>
+          <li>For private non-profit repos: approval by that organisation.</li>
+        </ul>
+        
+        <h3 style="margin-top:var(--s5)">What it reads</h3>
+        <ul>
+          <li>Your weekly usage percentage and reset time, on your machine only</li>
+          <li>Public GitHub data of listed repositories</li>
+          <li>Nothing from your other projects. Nothing is sent to us: there is no Pro Bono Code server.</li>
+        </ul>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pro-bono-code": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": { "PROBONO_HOST": "claude-code" }
+    }
+  }
+}

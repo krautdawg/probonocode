@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Registry is valid JSON with the required fields
+        run: node -e 'const r=require("./registry/orgs.json");for(const o of r.orgs){for(const k of ["name","github","repos","about","verified"])if(!o[k])throw new Error(o.name+": missing "+k)}'
+      - name: OpenSpec
+        run: npx -y @fission-ai/openspec@latest validate --all --strict

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pro-bono-code": {
+      "command": "node",
+      "args": ["./server/index.mjs"],
+      "cwd": ".",
+      "env": { "PROBONO_HOST": "codex" }
+    }
+  }
+}

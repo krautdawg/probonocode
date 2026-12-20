@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"$PLUGIN_ROOT/scripts/session-start.mjs\" --host=codex", "timeout": 10 } ] }
+    ]
+  }
+}

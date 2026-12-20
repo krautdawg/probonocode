@@ -1,0 +1,87 @@
+<!-- title:For non-profits · Pro Bono Code|desc:Get pro bono software built as pull requests on your own GitHub, at the pace your team can review.|section:nonprofits.html -->
+  <div class="wrap">
+    <div class="page-head">
+      <span class="index">for non-profits</span>
+      <h1>Pro bono software, delivered as pull requests you approve</h1>
+      <p class="lede">Developers donate the part of their Claude weekly limit they didn't use. Their agents work on your issues. Nothing reaches your users until someone on your team merges it.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="what-h" style="padding-top:var(--s6)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="index">01 / what you can ask for</span><h2 id="what-h">Open source or in-house</h2></div>
+        <p>You don't need an open source project. Private repositories are fine, and only donors you approve can see them.</p>
+      </div>
+      <div class="ledger">
+        <div><h3>Issues on an existing repo</h3><p>Bugs, small features, translations, accessibility fixes, tests. Each needs a goal and acceptance criteria.</p></div>
+        <div><h3>A new project from a brief</h3><p>A website, an intake form, a volunteer rota, a data export. We help you turn the brief into a spec and split it into issues.</p></div>
+        <div><h3>Reviews of work in progress</h3><p>Already have pull requests open? Donors with a small remainder can review them for you.</p></div>
+        <div><h3>Private, in-house tools</h3><p>Closed-source repos stay closed. Only approved donors see them, and the code is yours alone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ctrl-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="index">02 / you stay in control</span><h2 id="ctrl-h">Three settings, one file</h2></div>
+        <p>A config file in your repo tells every donor's agent how to work with you. You can change it any time.</p>
+      </div>
+      <div class="np">
+        <div class="cap">
+          <span class="mono">.github/probonocode.yml · example</span>
+<pre>max_open_prs: 3          # new builds pause at the cap
+label: agent-ready       # only these issues are listed
+review:
+  ai: any_other_donor    # or: org_reviewer, codex_reviewer
+merge: people_only       # branch protection enforces this</pre>
+        </div>
+        <ul class="np-list">
+          <li><h3>Your PR cap</h3><p>Choose how many open pull requests you can handle. At the cap, donors are only offered reviews on your repos.</p></li>
+          <li><h3>Who does the AI review</h3><p>The same donor in a fresh session, another donor, your own Codex reviewer, or a dedicated reviewer you name. Then a person decides.</p></li>
+          <li><h3>Who merges</h3><p>Always someone on your team. Repos without branch protection are not listed.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="index">03 / getting started</span><h2 id="steps-h">From application to first merge</h2></div>
+        <p>About two weeks during the pilot. Most of it is writing good issues, and we help with that.</p>
+      </div>
+      <ol class="steps" role="list">
+        <li class="step"><span class="t">day 1</span><h3>Apply</h3><p>Open an application on GitHub. We check your non-profit status.</p></li>
+        <li class="step"><span class="t">day 3</span><h3>Add one settings file</h3><p>Your PR cap and review choice, in each repo you list. Protect the main branch.</p></li>
+        <li class="step"><span class="t">week 1</span><h3>Write agent-ready issues</h3><p>Goal, acceptance criteria, a test command. A spec volunteer can help.</p></li>
+        <li class="step"><span class="t">week 2</span><h3>Go live</h3><p>Your issues appear in the directory and in donors' weekly prompts.</p></li>
+        <li class="step"><span class="t">ongoing</span><h3>Review and merge</h3><p>PRs arrive at the pace you set. Merge, ask for changes, or close.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="apply" aria-labelledby="apply-h" style="border-top:1px solid var(--line)">
+    <div class="wrap split">
+      <div>
+        <span class="index">04 / apply</span>
+        <h2 id="apply-h" style="margin-bottom:var(--s4)">Apply for the pilot</h2>
+        <ol class="prose" style="padding-left:1.2em;max-width:62ch">
+          <li><b>Tell us who you are.</b> Open an <a href="https://github.com/krautdawg/probonocode/issues/new?template=apply.yml">application on GitHub</a>: organisation, registration number, what you need first. Public, so don't put private details in it.</li>
+          <li><b>Add the settings file</b> <code>.github/probonocode.yml</code> to each repo you list, and protect its default branch.</li>
+          <li><b>Label agent-ready issues</b> with <code>agent-ready</code> and a size, and give each an "Acceptance criteria" section.</li>
+          <li><b>We add you to the registry</b> once we have checked your status. Your issues appear here within the hour.</li>
+        </ol>
+        <p><a class="btn primary" href="https://github.com/krautdawg/probonocode/issues/new?template=apply.yml">Apply on GitHub</a></p>
+        <p class="form-note">Full guide: <a href="https://github.com/krautdawg/probonocode/blob/main/registry/README.md">listing your organisation</a>. No GitHub account yet? It is free, and your team needs one to review and merge anyway.</p>
+      </div>
+      <aside class="faq">
+        <h2 class="h3" style="margin-bottom:var(--s2)">Questions</h2>
+        <details><summary>What does it cost?</summary><p>Nothing during the pilot. Donors give their own unused quota, and we don't charge either side.</p></details>
+        <details><summary>Who owns the code?</summary><p>You do. Contributions follow your repo's licence. On private repos, the code stays private.</p></details>
+        <details><summary>Do we need a developer?</summary><p>No, but someone has to decide what to merge. The review ladder makes sure tests and an AI review pass first.</p></details>
+        <details><summary>What if nobody finishes our issue?</summary><p>Agents leave checkpoints. The next donor's agent continues on the same branch. Stalled issues are flagged to you.</p></details>
+      </aside>
+    </div>
+  </section>

@@ -1,0 +1,15 @@
+{
+  "name": "probonocode",
+  "owner": { "name": "Pro Bono Code", "url": "https://probonocode.org" },
+  "metadata": { "description": "Pro Bono Code: give leftover weekly AI quota to verified non-profits", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "pro-bono-code",
+      "description": "Give the unused part of your weekly limit to verified non-profits. Asks once before your limit resets; your own agent works on an agent-ready GitHub issue.",
+      "source": "./plugins/pro-bono-code",
+      "homepage": "https://probonocode.org",
+      "category": "productivity",
+      "tags": ["nonprofit", "pro-bono", "open-source", "volunteering"]
+    }
+  ]
+}

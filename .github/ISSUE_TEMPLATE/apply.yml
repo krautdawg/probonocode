@@ -1,0 +1,31 @@
+name: Apply as a non-profit
+description: List your organisation's GitHub issues on Pro Bono Code
+title: "Apply: <organisation name>"
+labels: [application]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Don't put private details here; we will ask by email if we need more.
+  - type: input
+    id: org
+    attributes: { label: Organisation name }
+    validations: { required: true }
+  - type: input
+    id: register
+    attributes: { label: Charity or registration number, and where to check it }
+    validations: { required: true }
+  - type: input
+    id: website
+    attributes: { label: Website }
+  - type: dropdown
+    id: need
+    attributes:
+      label: What do you need first?
+      options: [Help with issues on a repo we have, A new project from a brief, Work on a private in-house tool]
+    validations: { required: true }
+  - type: textarea
+    id: repos
+    attributes: { label: GitHub repositories or a short brief, description: "Links, or a few sentences on what the software should do and who uses it." }
+  - type: input
+    id: found
+    attributes: { label: How did you find us, and what do you use today? }

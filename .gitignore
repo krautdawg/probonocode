@@ -1,0 +1,9 @@
+node_modules/
+site-drafts/
+**/design-qa/
+site/_data/
+.DS_Store
+# Built pages contain public GitHub usernames; CI builds them into the Pages artifact only.
+site/*.html
+site/CNAME
+__pycache__/

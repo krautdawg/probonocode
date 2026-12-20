@@ -1,0 +1,5 @@
+{
+  "$comment": "Objections under Art. 21 GDPR: usernames and issues the website must not show. Format: users: [\"login\"], issues: [\"owner/repo#n\"].",
+  "users": [],
+  "issues": []
+}

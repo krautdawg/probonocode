@@ -1,0 +1,27 @@
+{
+  "name": "pro-bono-code",
+  "version": "0.1.0",
+  "description": "Give the unused part of your weekly Codex limit to verified non-profits: asks once before your limit resets, then your own agent works on an agent-ready GitHub issue.",
+  "author": { "name": "Pro Bono Code", "url": "https://probonocode.org" },
+  "homepage": "https://probonocode.org",
+  "repository": "https://github.com/krautdawg/probonocode",
+  "license": "MIT",
+  "keywords": ["pro-bono", "nonprofit", "open-source", "volunteering", "usage-limit", "github-issues", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "hooks": "./hooks/codex.hooks.json",
+  "interface": {
+    "displayName": "Pro Bono Code",
+    "shortDescription": "Give leftover weekly quota to non-profits",
+    "longDescription": "In the last 24 hours before your weekly limit resets, Pro Bono Code asks once whether the rest should write code for a verified non-profit. Your own agent claims an agent-ready GitHub issue, leaves checkpoints for the next donor, and a person at the non-profit decides what gets merged.",
+    "developerName": "Pro Bono Code",
+    "category": "Coding",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://probonocode.org",
+    "privacyPolicyURL": "https://probonocode.org/privacy.html",
+    "defaultPrompt": ["Donate my leftover quota to a non-profit", "Show open Pro Bono Code projects", "Review a Pro Bono Code pull request"],
+    "brandColor": "#2638D9",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.png"
+  }
+}

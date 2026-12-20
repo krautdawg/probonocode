@@ -1,0 +1,27 @@
+{
+  "name": "pro-bono-code",
+  "version": "0.1.0",
+  "description": "Give the unused part of your weekly Claude limit to verified non-profits. In the last 24 hours before your limit resets, it asks once; your own agent then works on an agent-ready GitHub issue and hands off cleanly through checkpoints.",
+  "author": {
+    "name": "Pro Bono Code",
+    "url": "https://probonocode.org"
+  },
+  "homepage": "https://probonocode.org",
+  "repository": "https://github.com/krautdawg/probonocode",
+  "license": "MIT",
+  "keywords": [
+    "pro-bono",
+    "nonprofit",
+    "open-source",
+    "volunteering",
+    "usage-limit",
+    "github-issues",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "api.github.com",
+      "raw.githubusercontent.com"
+    ]
+  }
+}
