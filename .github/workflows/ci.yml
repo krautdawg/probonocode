@@ -9,6 +9,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm test
       - name: Registry is valid JSON with the required fields
-        run: node -e 'const r=require("./registry/orgs.json");for(const o of r.orgs){for(const k of ["name","github","repos","about","verified"])if(!o[k])throw new Error(o.name+": missing "+k)}'
+        run: |
+          node -e 'const r=require("./registry/orgs.json");for(const o of r.orgs){for(const k of ["name","github","repos","about","verified"])if(!o[k])throw new Error(o.name+" lacks "+k)}'
       - name: OpenSpec
         run: npx -y @fission-ai/openspec@latest validate --all --strict
