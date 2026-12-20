@@ -13,3 +13,10 @@ jobs:
           node -e 'const r=require("./registry/orgs.json");for(const o of r.orgs){for(const k of ["name","github","repos","about","verified"])if(!o[k])throw new Error(o.name+" lacks "+k)}'
       - name: OpenSpec
         run: npx -y @fission-ai/openspec@latest validate --all --strict
+      - name: Plugin and marketplace manifests
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate --strict plugins/pro-bono-code
+          npx -y @anthropic-ai/claude-code plugin validate --strict .
+      - name: Site builds from registry data
+        run: node scripts/site-data.mjs && python3 site/_src/build.py
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
