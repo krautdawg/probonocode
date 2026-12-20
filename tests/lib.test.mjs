@@ -44,6 +44,7 @@ test('agent-ready check names each gap', () => {
   assert.equal(s.agentReady, false);
   assert.equal(s.reasons.length, 2);
   assert.equal(issueState(issue, [], { now: NOW }).agentReady, true);
+  assert.equal(issueState({ ...issue, body: '### Akzeptanzkriterien\n- x' }, [], { now: NOW }).agentReady, true);
 });
 
 test('lease: earliest active wins, expiry and release end it', () => {

@@ -4,12 +4,29 @@
     {
       "name": "Pro Bono Code sandbox",
       "github": "krautdawg",
-      "repos": ["probonocode-sandbox"],
+      "repos": [
+        "probonocode-sandbox"
+      ],
       "about": "Test repository for trying the plugin end to end. Not a non-profit; issues here are practice work.",
       "website": "https://probonocode.org",
-      "causes": ["testing"],
-      "verified": { "how": "maintainer-owned test repository", "date": "2026-12-20" },
+      "causes": [
+        "testing"
+      ],
+      "verified": {
+        "how": "maintainer-owned test repository",
+        "date": "2026-12-20"
+      },
       "sandbox": true
+    },
+    {
+      "name": "KI Klub Werder e.V.",
+      "github": "KI-Klub-Werder-e-V",
+      "repos": [
+        "openverein"
+      ],
+      "about": "Registered association in Werder (Havel). OpenVerein is its open-source association management: members, fees, SEPA, bookkeeping.",
+      "verified": "Registered association (e.V.), operator's own club, 2026-12-20",
+      "sandbox": false
     }
   ]
 }

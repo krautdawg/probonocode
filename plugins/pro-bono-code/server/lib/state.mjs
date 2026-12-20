@@ -39,7 +39,8 @@ export function issueState(issue, comments, { label = 'agent-ready', now = Date.
   const reasons = [];
   if (!labels.includes(label)) reasons.push(`missing label ${label}`);
   if (!size) reasons.push('missing size label (size:S, size:M or size:L)');
-  if (!/^#{1,6}\s*acceptance criteria/im.test(issue.body || '')) reasons.push('no "Acceptance criteria" section');
+  // German-speaking non-profits write "Akzeptanzkriterien" or "Abnahmekriterien".
+  if (!/^#{1,6}\s*(acceptance criteria|akzeptanzkriterien|abnahmekriterien)/im.test(issue.body || "")) reasons.push('no "Acceptance criteria" section');
 
   const ms = markers(comments);
   const checkpoints = ms.filter((m) => m.type === 'checkpoint');
