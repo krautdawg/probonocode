@@ -21,7 +21,8 @@ export const REVIEW_PROVIDERS = ['any_other_donor', 'org_reviewer', 'codex_revie
 
 export function validatePolicy(p) {
   const errors = [];
-  if (!p) return { policy: null, errors: ['.github/probonocode.yml is missing'] };
+  // A missing file still yields the defaults, so callers can list the repo as paused instead of crashing.
+  if (!p) return { policy: { label: 'agent-ready', review: 'any_other_donor', max_open_prs: 0 }, errors: ['.github/probonocode.yml is missing'] };
   if (!Number.isInteger(p.max_open_prs) || p.max_open_prs < 1) errors.push('max_open_prs must be a whole number of at least 1');
   if (p.review !== undefined && !REVIEW_PROVIDERS.includes(p.review)) errors.push(`review must be one of ${REVIEW_PROVIDERS.join(', ')}`);
   const policy = { label: 'agent-ready', review: 'any_other_donor', ...p };

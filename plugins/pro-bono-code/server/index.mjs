@@ -3,7 +3,7 @@
 import { createInterface } from 'node:readline';
 import { tools } from './tools.mjs';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const send = (msg) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...msg }) + '\n');
 
 async function handle(req) {

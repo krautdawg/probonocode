@@ -33,6 +33,7 @@ test('policy parsing and validation', () => {
   assert.deepEqual(p.labels, ['agent-ready', 'x']);
   assert.deepEqual(validatePolicy(p).errors, []);
   assert.equal(validatePolicy(p).policy.label, 'agent-ready');
+  assert.deepEqual(validatePolicy(null), { policy: { label: 'agent-ready', review: 'any_other_donor', max_open_prs: 0 }, errors: ['.github/probonocode.yml is missing'] });
   assert.match(validatePolicy({}).errors[0], /max_open_prs/);
   assert.match(validatePolicy(null).errors[0], /missing/);
   assert.match(validatePolicy({ max_open_prs: 2, review: 'robot' }).errors[0], /review/);
