@@ -80,3 +80,14 @@ New project, no migration. Rollout: pilot with 3 organisations and about 10 issu
 - Q3: Non-profit verification source (e.g. TechSoup, national registers, manual).
 - Q4: resolved by B7.
 - Q5: resolved: Pro Bono Code, probonocode.org (probonocode.com redirects).
+
+## Build decision B10 (2026-12-20): a server with a GitHub App
+
+Tim decided (D1) to run a server now instead of waiting for v0.2. It replaces B1 ("no server") and the GitHub App part of the v0.2 plan.
+
+- `server/` (Node 22, no dependencies) runs on the shared Coolify host at `https://api.probonocode.org` and reuses the plugin's shared library, so server, plugin and site compute the same state.
+- The GitHub App "Pro Bono Code" sends webhooks (issues, issue comments, labels, pull requests, check runs, reviews, installations). Each event for a listed repository refreshes that repository in an in-memory cache. A sweep every 10 minutes catches missed events. There is no database: GitHub stays the record, and a restart rebuilds the cache.
+- `GET /v1/repos` serves the cache. The plugin reads it for `projects` and `offers` and falls back to GitHub when the server is down; `claim` always re-checks on GitHub with the donor's token.
+- Writes happen only in repositories whose owner installed the App: a notice when a leased issue is closed, the `pbc:stalled` label on and off, and one "setup needs attention" issue while the policy or protection is incomplete.
+- Listing still needs the registry entry (verification). Installing the App alone lists nothing.
+- Donor actions (lease, checkpoint, submit, review) stay on the donor's own account; the App never posts for a donor.

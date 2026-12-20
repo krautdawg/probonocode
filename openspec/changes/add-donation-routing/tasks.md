@@ -49,5 +49,14 @@
 
 ## 9. Later (v0.2)
 
-- [ ] 9.1 GitHub App: assignment, stall notices, policy errors as issues, per-branch push access
+- [ ] 9.1 GitHub App: assignment and per-branch push access (stall notices and policy issues moved to 10.2)
 - [ ] 9.2 Pilot with 3 organisations and about 10 issues; measure merged PRs per donated cycle
+
+## 10. Server and GitHub App (B10)
+
+- [x] 10.1 Server with webhook verification, App auth, cache, sweep, `/v1/repos`, `/healthz`
+- [x] 10.2 Closed-issue notice, stall label, setup issue; heartbeat refuses on closed issues
+- [x] 10.3 Plugin and site read the server, with fallback to GitHub
+- [ ] 10.4 Deploy on Coolify at api.probonocode.org
+- [ ] 10.5 Register the GitHub App and install it on the sandbox and OpenVerein
+- [ ] 10.6 End to end: webhook refresh, close a leased sandbox issue, stall label, setup issue

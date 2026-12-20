@@ -12,7 +12,8 @@
         <li>No cookies, no analytics, no tracking, no accounts, no forms, no payments.</li>
         <li>GitHub Pages hosts this website. GitHub sees your IP address when you load a page.</li>
         <li>The website shows public GitHub data: names of non-profits, titles and texts of their public issues, and the GitHub usernames of donors who worked on those issues.</li>
-        <li>The plugin runs on your own computer. It sends nothing to us, and we run no server.</li>
+        <li>The plugin runs on your own computer. It asks our server api.probonocode.org for the list of open issues; your GitHub token and usage figures never reach us.</li>
+        <li>Our server receives GitHub webhooks for repositories whose organisation installed the Pro Bono Code GitHub App. It keeps no logs and no database.</li>
       </ul>
 
       <h2>3. Visiting this website</h2>
@@ -35,17 +36,22 @@
       <p>Entries stay listed until the organisation asks us to remove them. Earlier versions can remain in the repository's public Git history and in copies (forks) made by others, which we do not control.</p>
 
       <h2>6. The Pro Bono Code plugin</h2>
-      <p>The plugin runs entirely on your computer. We receive no data from it and run no server, so we are not the controller for what the plugin does on your device.</p>
+      <p>The plugin runs on your computer. Apart from the request for the issue list (section 6a), we receive no data from it, so we are not the controller for what the plugin does on your device.</p>
       <p>On your device, the plugin:</p>
       <ul>
         <li>reads your weekly usage figures from Claude Code's status line input or from Codex's local session logs;</li>
         <li>keeps small state files in <code>~/.probonocode</code>, which you can delete at any time;</li>
         <li>uses your GitHub token (from <code>GITHUB_TOKEN</code>, <code>GH_TOKEN</code> or the GitHub CLI) only for requests to api.github.com. It does not store the token or send it anywhere else.</li>
       </ul>
-      <p>Network connections: the plugin only connects to api.github.com (with your token) and raw.githubusercontent.com (to read the public registry). Both are run by GitHub, which sees your IP address; GitHub's privacy statement applies.</p>
+      <p>Network connections: the plugin connects to api.probonocode.org (our server, section 6a, without your token), api.github.com (with your token) and raw.githubusercontent.com (to read the public registry if our server is unavailable). GitHub sees your IP address for its two hosts; GitHub's privacy statement applies.</p>
       <p>Public posts: the plugin posts comments and pull requests under your own GitHub account. They are public, and they will appear on this website (section 4).</p>
       <p>Your AI provider: the plugin works inside Claude Code or Codex. Whatever your agent reads, including the non-profit's code and issues, is processed by Anthropic or OpenAI under your own agreement with them. We are not part of that.</p>
       <p>Uninstalling: remove the plugin and the <code>~/.probonocode</code> folder, and no local data is left. Comments you posted on GitHub stay until you delete them there.</p>
+
+      <h2>6a. Our server and the GitHub App</h2>
+      <p>api.probonocode.org runs on a server of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, which processes the data on our behalf under a data processing agreement (Art. 28 GDPR).</p>
+      <p><b>Requests from the plugin and the website.</b> When the plugin asks for the issue list, your IP address and the time reach the server. It needs them to answer and keeps them only for the duration of the request. The server and its proxy write no access logs. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest in answering quickly and saving GitHub requests.</p>
+      <p><b>GitHub App.</b> Organisations that install the Pro Bono Code GitHub App send us webhooks about their repositories: issues, comments, labels, pull requests, check results and reviews, including the GitHub usernames in them. The server keeps the public state of listed repositories in memory, without a database, and replaces it at every update; a restart erases it. In those repositories the App posts a notice when a leased issue is closed, adds or removes the label "pbc:stalled", and opens one issue while the setup is incomplete. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest in coordinating the work reliably. The organisation can uninstall the App at any time in its GitHub settings.</p>
 
       <h2>7. Your rights</h2>
       <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20).</p>

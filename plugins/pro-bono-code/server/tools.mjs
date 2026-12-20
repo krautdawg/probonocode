@@ -1,5 +1,5 @@
 import { gh, viewer } from './lib/github.mjs';
-import { loadRegistry, listedRepos, loadRepo } from './lib/repo.mjs';
+import { loadRegistry, listedRepos, loadRepo, loadFromServer } from './lib/repo.mjs';
 import { jobs, offers } from './lib/match.mjs';
 import { withMarker, missingCheckpointFields, checkpointText, CHECKPOINT_FIELDS } from './lib/markers.mjs';
 import { holder, markers, LEASE_MS } from './lib/state.mjs';
@@ -22,6 +22,8 @@ async function listed(full, sandbox = true) {
 }
 
 async function loadAll({ sandbox }) {
+  const cached = await loadFromServer({ sandbox });
+  if (cached) return cached;
   const orgs = await loadRegistry();
   const out = [];
   for (const r of listedRepos(orgs, { sandbox })) out.push({ ...(await loadRepo(r.full)), org: r.org.name, sandbox: Boolean(r.org.sandbox) });
@@ -130,6 +132,7 @@ export const tools = {
     inputSchema: { type: 'object', properties: repoIssue, required: ['repo', 'issue'] },
     async run({ repo, issue }) {
       const me = await needMe();
+      if ((await gh(`/repos/${repo}/issues/${issue}`))?.state === 'closed') return { renewed: false, reason: 'the issue was closed, so the lease has ended. Stop work here and pick another offer.' };
       const ms = await issueMarkers(repo, issue);
       const mine = ms.filter((m) => m.type === 'lease' && m._user === me).at(-1);
       const h = holder(ms, Date.now());

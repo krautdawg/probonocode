@@ -18,6 +18,18 @@ export async function loadRegistry() {
   return reg.orgs || [];
 }
 
+export const API_URL = process.env.PROBONO_API ?? 'https://api.probonocode.org';
+
+// Repo states from the Pro Bono Code server's webhook-fed cache; null means read GitHub directly.
+export async function loadFromServer({ sandbox }) {
+  if (!API_URL || process.env.PROBONO_REGISTRY) return null;
+  try {
+    const res = await fetch(`${API_URL}/v1/repos?sandbox=${sandbox ? 1 : 0}`, { signal: AbortSignal.timeout(5000) });
+    const data = res.ok ? await res.json() : null;
+    return data?.updated_at ? data.repos : null;
+  } catch { return null; }
+}
+
 export function listedRepos(orgs, { sandbox = false } = {}) {
   return orgs.filter((o) => sandbox || !o.sandbox).flatMap((o) => o.repos.map((r) => ({ full: r.includes('/') ? r : `${o.github}/${r}`, org: o })));
 }

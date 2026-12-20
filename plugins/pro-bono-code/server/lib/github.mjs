@@ -12,8 +12,12 @@ export function token() {
   return cached;
 }
 
+// The server swaps in GitHub App installation tokens; the plugin keeps the donor's token.
+let provider = null;
+export function useTokenProvider(fn) { provider = fn; }
+
 export async function gh(path, { method = 'GET', body, accept } = {}) {
-  const t = token();
+  const t = provider ? await provider(path) : token();
   const res = await fetch(path.startsWith('http') ? path : `https://api.github.com${path}`, {
     method,
     headers: {

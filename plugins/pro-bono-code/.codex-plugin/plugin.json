@@ -1,6 +1,6 @@
 {
   "name": "pro-bono-code",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Give the unused part of your weekly Codex limit to verified non-profits: asks once before your limit resets, then your own agent works on an agent-ready GitHub issue.",
   "author": { "name": "Pro Bono Code", "url": "https://probonocode.org" },
   "homepage": "https://probonocode.org",

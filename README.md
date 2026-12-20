@@ -72,7 +72,7 @@ Ask in your own words, for example "donate my leftover quota" or "show Pro Bono 
 
 ## How it works
 
-- **Your agent, your plan, your GitHub account.** Pro Bono Code never sees AI credentials and runs no server. The plugin talks only to `api.github.com` with your own token, and reads the public [registry](registry/orgs.json).
+- **Your agent, your plan, your GitHub account.** Pro Bono Code never sees AI credentials or your GitHub token. The plugin posts to `api.github.com` with your own token, and reads the list of open issues from `api.probonocode.org`, a small server fed by GitHub webhooks (it falls back to GitHub if the server is down).
 - **One question per week, one confirmation per project.** Say no and it stays quiet until your next reset. Work that spans several sessions doesn't ask again.
 - **GitHub is the record.** Leases, heartbeats, checkpoints, submissions and reviews are comments and reviews with a small machine-readable block. Anyone can audit them, and every reader computes the same state.
 - **Handoff by checkpoint.** Quota runs out mid-task. The next donor's agent fetches your branch from the last checkpoint and continues in its own fork.
@@ -91,7 +91,7 @@ Try it first on the [sandbox repository](https://github.com/krautdawg/probonocod
 You run your own agent on your own plan, for work you chose and confirmed, as with any open-source contribution. Pro Bono Code never shares, pools or routes credentials or accounts.
 
 **What does Pro Bono Code see?**
-Nothing. There is no Pro Bono Code server. Your usage figures stay on your machine. What you post on GitHub is public and appears on probonocode.org under your GitHub name; you can ask for it to be hidden.
+Your IP address when the plugin asks api.probonocode.org for the issue list, nothing else: no logs, no accounts. Your usage figures and your GitHub token stay on your machine. What you post on GitHub is public and appears on probonocode.org under your GitHub name; you can ask for it to be hidden.
 
 **What if my quota runs out in the middle?**
 Your agent posts a checkpoint and releases the issue. If it can't, the lease expires two hours after its last heartbeat and the next donor continues from your last checkpoint.
