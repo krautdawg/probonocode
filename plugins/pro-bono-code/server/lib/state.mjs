@@ -39,8 +39,8 @@ export function issueState(issue, comments, { label = 'agent-ready', now = Date.
   const reasons = [];
   if (!labels.includes(label)) reasons.push(`missing label ${label}`);
   if (!size) reasons.push('missing size label (size:S, size:M or size:L)');
-  // German-speaking non-profits write "Akzeptanzkriterien" or "Abnahmekriterien".
-  if (!/^#{1,6}\s*(acceptance criteria|akzeptanzkriterien|abnahmekriterien)/im.test(issue.body || "")) reasons.push('no "Acceptance criteria" section');
+  // D3 (2026-12-21): criteria are optional; without them the agent writes its own and posts them in checkpoint 1.
+  const hasCriteria = /^#{1,6}\s*(acceptance criteria|akzeptanzkriterien|abnahmekriterien)/im.test(issue.body || '');
 
   const ms = markers(comments);
   const checkpoints = ms.filter((m) => m.type === 'checkpoint');
@@ -58,6 +58,7 @@ export function issueState(issue, comments, { label = 'agent-ready', now = Date.
     cost: size ? SIZE_PCT[size] : null,
     model,
     agentReady: reasons.length === 0,
+    hasCriteria,
     reasons,
     holder: holder(ms, now),
     checkpoints: checkpoints.map((c) => ({ by: c._user, at: c._at, url: c._url, done: c.done, next: c.next, tests: c.tests, questions: c.questions, branch_repo: c.branch_repo, branch: c.branch, sha: c.sha, agent: c.agent, model: c.model })),

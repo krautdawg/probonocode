@@ -1,6 +1,6 @@
 {
   "name": "pro-bono-code",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Give the unused part of your weekly Claude limit to verified non-profits. In the last 24 hours before your limit resets, it asks once; your own agent then works on an agent-ready GitHub issue and hands off cleanly through checkpoints.",
   "author": {
     "name": "Pro Bono Code",

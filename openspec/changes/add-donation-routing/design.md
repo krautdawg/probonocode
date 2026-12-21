@@ -91,3 +91,9 @@ Tim decided (D1) to run a server now instead of waiting for v0.2. It replaces B1
 - Writes happen only in repositories whose owner installed the App: a notice when a leased issue is closed, the `pbc:stalled` label on and off, and one "setup needs attention" issue while the policy or protection is incomplete.
 - Listing still needs the registry entry (verification). Installing the App alone lists nothing.
 - Donor actions (lease, checkpoint, submit, review) stay on the donor's own account; the App never posts for a donor.
+
+## Build decisions D2 and D3 (2026-12-21)
+
+- D2: `.github/probonocode.yml` is optional. Installing the GitHub App is the opt-in; the file only changes the defaults (cap 2, label `agent-ready`, review by another donor). The registry entry still records the non-profit verification.
+- D3: an issue needs only the label and a size label. Acceptance criteria are recommended; without them the agent writes criteria first and posts them in checkpoint 1. Coding guidelines come from the repository itself (CONTRIBUTING, AGENTS.md, CLAUDE.md, tests).
+- D4 (rejected): branch protection stays required. An unprotected repository stays paused, and the App opens a setup issue.

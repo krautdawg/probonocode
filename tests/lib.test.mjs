@@ -33,18 +33,19 @@ test('policy parsing and validation', () => {
   assert.deepEqual(p.labels, ['agent-ready', 'x']);
   assert.deepEqual(validatePolicy(p).errors, []);
   assert.equal(validatePolicy(p).policy.label, 'agent-ready');
-  assert.deepEqual(validatePolicy(null), { policy: { label: 'agent-ready', review: 'any_other_donor', max_open_prs: 0 }, errors: ['.github/probonocode.yml is missing'] });
-  assert.match(validatePolicy({}).errors[0], /max_open_prs/);
-  assert.match(validatePolicy(null).errors[0], /missing/);
+  assert.deepEqual(validatePolicy(null), { policy: { label: 'agent-ready', review: 'any_other_donor', max_open_prs: 2 }, errors: [] });
+  assert.deepEqual(validatePolicy({}).errors, []);
+  assert.match(validatePolicy({ max_open_prs: 0 }).errors[0], /max_open_prs/);
   assert.match(validatePolicy({ max_open_prs: 2, review: 'robot' }).errors[0], /review/);
 });
 
 test('agent-ready check names each gap', () => {
   const s = issueState({ ...issue, labels: [{ name: 'agent-ready' }], body: 'no criteria' }, [], { now: NOW });
   assert.equal(s.agentReady, false);
-  assert.equal(s.reasons.length, 2);
+  assert.equal(s.reasons.length, 1); // size only: criteria are optional (D3)
+  assert.equal(s.hasCriteria, false);
   assert.equal(issueState(issue, [], { now: NOW }).agentReady, true);
-  assert.equal(issueState({ ...issue, body: '### Akzeptanzkriterien\n- x' }, [], { now: NOW }).agentReady, true);
+  assert.equal(issueState({ ...issue, body: '### Akzeptanzkriterien\n- x' }, [], { now: NOW }).hasCriteria, true);
 });
 
 test('lease: earliest active wins, expiry and release end it', () => {

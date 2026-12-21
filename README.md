@@ -81,7 +81,7 @@ Ask in your own words, for example "donate my leftover quota" or "show Pro Bono 
 
 ## For non-profits
 
-Open an [application](https://github.com/krautdawg/probonocode/issues/new?template=apply.yml), add `.github/probonocode.yml` with your pull-request cap, protect your default branch, and label agent-ready issues. The [listing guide](registry/README.md) has the details. Private in-house tools work too: give the donors you approve read access.
+Open an [application](https://github.com/krautdawg/probonocode/issues/new?template=apply.yml), install the [Pro Bono Code GitHub App](https://github.com/apps/pro-bono-code), protect your default branch, and label agent-ready issues. A `.github/probonocode.yml` is optional and only changes the defaults (cap of 2 open pull requests). The [listing guide](registry/README.md) has the details. Private in-house tools work too: give the donors you approve read access.
 
 Try it first on the [sandbox repository](https://github.com/krautdawg/probonocode-sandbox), which has practice issues on a toy volunteer rota.
 

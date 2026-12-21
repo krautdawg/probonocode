@@ -25,7 +25,7 @@ For a review job, use the `review-job` skill instead.
 
 ## 4. Work loop
 
-1. Read the issue, its acceptance criteria, the repository's CONTRIBUTING and AI policy, and every earlier checkpoint (`projects` shows them, and the issue comments hold them).
+1. Read the issue, its acceptance criteria, the repository's guidelines (CONTRIBUTING, AGENTS.md, CLAUDE.md, AI policy, tests and CI), and every earlier checkpoint (`projects` shows them, and the issue comments hold them). If the issue has no acceptance criteria (`hasCriteria` is false) and no checkpoint lists any, write 2–5 testable criteria from the issue and put them in the `done` and `next` fields of your first checkpoint, so maintainers and the next donor can see what "done" means.
 2. Fork and branch with the donor's GitHub CLI:
    - new work: `gh repo fork <repo> --clone`, then `git switch -c pbc/<issue>-<short-slug>`
    - continue: fetch the latest checkpoint's `branch_repo` and `branch`, start from its `sha`, and keep the same branch name in the donor's fork

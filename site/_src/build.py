@@ -86,7 +86,7 @@ def state_badges(i):
     if i["checkpoints"]:
         c = i["checkpoints"][-1]
         return f'<span class="b lease">checkpoint {len(i["checkpoints"])}</span><span>{e(c.get("tests"))} tests · next donor picks up</span>'
-    return '<span class="b open">open</span><span>acceptance criteria ready</span>'
+    return '<span class="b open">open</span><span>' + ('acceptance criteria ready' if i.get("hasCriteria") else 'agent writes criteria first') + '</span>'
 
 
 def size_bars(size):
