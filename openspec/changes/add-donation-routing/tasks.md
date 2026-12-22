@@ -57,6 +57,6 @@
 - [x] 10.1 Server with webhook verification, App auth, cache, sweep, `/v1/repos`, `/healthz`
 - [x] 10.2 Closed-issue notice, stall label, setup issue; heartbeat refuses on closed issues
 - [x] 10.3 Plugin and site read the server, with fallback to GitHub
-- [ ] 10.4 Deploy on Coolify at api.probonocode.org
-- [ ] 10.5 Register the GitHub App and install it on the sandbox and OpenVerein
-- [ ] 10.6 End to end: webhook refresh, close a leased sandbox issue, stall label, setup issue
+- [x] 10.4 Deploy on Coolify at api.probonocode.org
+- [x] 10.5 Register the GitHub App and install it on OpenVerein (not on krautdawg, Tim 2026-12-22)
+- [x] 10.6 End to end on OpenVerein #270 (deleted after): webhook refresh, stall label, closed notice, heartbeat refused. Setup issue covered by code only
