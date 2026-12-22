@@ -193,12 +193,19 @@ a.mark {
   color: var(--ink);
 }
 a.mark:hover { color: var(--ink); }
-.mark-dot {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--red-fill);
+.sbb-clock {
+  width: 24px;
+  height: 24px;
   flex: none;
+}
+.sbb-sec {
+  transform-origin: 12px 12px;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.mark:hover .sbb-sec {
+    transform: rotate(45deg);
+  }
 }
 
 nav.main {
@@ -429,6 +436,47 @@ details.menu nav a[aria-current="page"] {
   border-bottom: 1.5px solid var(--line);
   margin-bottom: 8px;
 }
+.week-gauge {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr) 1.75fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1.5px solid var(--line);
+  margin-bottom: 16px;
+}
+.wg-day {
+  background: var(--white);
+  color: var(--sub);
+  font-family: var(--f-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 6px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.wg-day.wg-final {
+  color: var(--ink);
+}
+.wg-day.wg-final b {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+}
+.wg-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--red-fill);
+  opacity: 0.22;
+  transform-origin: right center;
+  transform: scaleX(0.55);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.matcher-tier {
+  font-size: var(--t-sm);
+  color: var(--sub);
+  margin: 6px 0 0;
+}
 .slider-top {
   display: flex;
   justify-content: space-between;
@@ -447,6 +495,8 @@ details.menu nav a[aria-current="page"] {
   white-space: nowrap;
 }
 input[type="range"].swiss-range {
+  display: block;
+  margin: 0;
   width: 100%;
   accent-color: var(--red-fill);
   cursor: pointer;
@@ -510,11 +560,83 @@ input[type="range"].swiss-range {
 }
 
 /* ==========================================================================
-   SVG SCHEMATICS (Railway Backpressure & Local Privacy Boundary)
+   SVG SCHEMATICS & INTERACTIVE SIGNALLING CONTROLS
    ========================================================================== */
+.signal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 14px 18px;
+  background: var(--alum);
+  border: 1.5px solid var(--line);
+  border-bottom: 0;
+}
+.signal-status {
+  flex: 1 1 540px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.92rem;
+}
+.signal-status strong {
+  font-family: var(--f-display);
+  font-weight: 700;
+}
+#rail-status-note {
+  flex: 1 1 240px;
+}
+@media (min-width: 720px) {
+  #rail-status-title {
+    display: inline-block;
+    min-width: 370px;
+  }
+}
+.signal-lamp {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex: none;
+  transition: background 0.2s ease;
+}
+.signal-lamp.at-cap {
+  background: var(--blue-fill);
+}
+.signal-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sig-btn {
+  appearance: none;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  min-height: 36px;
+  padding: 6px 13px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#rail-cap-toggle {
+  min-width: 232px;
+  text-align: center;
+}
+.sig-btn:hover,
+.sig-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
 .schematic-wrap {
   background: var(--alum);
-  padding: 22px;
+  border: 1.5px solid var(--line);
+  padding: 20px;
   overflow-x: auto;
 }
 .schematic-wrap svg {
@@ -522,6 +644,83 @@ input[type="range"].swiss-range {
   width: 100%;
   min-width: 680px;
   height: auto;
+}
+
+.rail-branch {
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rail-branch.is-standby {
+  opacity: 0.38;
+}
+.rail-branch.is-active {
+  opacity: 1;
+}
+#rail-bay2-open {
+  opacity: 1;
+  transition: opacity 0.14s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+#railway-svg.at-cap #rail-bay2-open {
+  opacity: 0;
+  transition: opacity 0.09s cubic-bezier(0.7, 0, 0.84, 0);
+}
+#rail-bay2-filled {
+  opacity: 0;
+  transition: opacity 0.09s cubic-bezier(0.7, 0, 0.84, 0);
+}
+#railway-svg.at-cap #rail-bay2-filled {
+  opacity: 1;
+  transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+#rail-switch-blade {
+  transform-origin: 210px 108px;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease;
+}
+#railway-svg.at-cap #rail-switch-blade {
+  transform: rotate(53deg);
+  stroke: var(--blue-text);
+}
+#rail-merge-box {
+  transform-origin: 783px 108px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#rail-merge-box.pulse {
+  transform: scale(1.035);
+}
+.rail-train-token {
+  opacity: 0;
+  pointer-events: none;
+  color: var(--red-fill);
+  transform-box: view-box;
+  offset-path: path("M 38 108 L 196 108 L 364 94 C 392 94, 394 24, 424 24 L 656 24 C 682 24, 686 108, 706 108");
+  offset-distance: 0%;
+  offset-rotate: 0deg;
+}
+#railway-svg.at-cap .rail-train-token {
+  color: var(--blue-fill);
+  offset-path: path("M 38 108 L 196 108 L 364 122 C 392 122, 394 132, 424 132 L 656 132 C 682 132, 686 108, 706 108");
+}
+
+.trust-wire {
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.trust-wire.is-dimmed {
+  opacity: 0.24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-fill, #rail-switch-blade, #rail-merge-box {
+    transition: none;
+  }
+  #rail-bay2-open, #rail-bay2-filled {
+    transition-delay: 0s !important;
+    transition-duration: 0.12s !important;
+  }
+  .rail-branch, .trust-wire {
+    transition-duration: 0.16s;
+  }
+  .rail-train-token {
+    display: none;
+  }
 }
 
 /* ==========================================================================

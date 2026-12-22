@@ -16,11 +16,21 @@
           <p>Drag the slider to preview how the plugin’s local MCP matcher selects tasks that fit your remaining weekly budget without overcommitting your session.</p>
         </div>
         <div class="slider-panel">
+          <div class="week-gauge" aria-hidden="true">
+            <span class="wg-day">Mon</span>
+            <span class="wg-day">Tue</span>
+            <span class="wg-day">Wed</span>
+            <span class="wg-day">Thu</span>
+            <span class="wg-day">Fri</span>
+            <span class="wg-day">Sat</span>
+            <span class="wg-day wg-final"><i class="wg-fill" id="home-wg-fill"></i><b>Sun · 24h</b></span>
+          </div>
           <label class="slider-top" for="home-quota-slider">
             <span>Remaining weekly allowance at T − 18 hours</span>
             <span class="slider-val" id="home-quota-val">25%</span>
           </label>
           <input class="swiss-range" id="home-quota-slider" type="range" min="5" max="45" step="5" value="25">
+          <p class="matcher-tier" id="home-quota-tier" aria-live="polite">Eligible for continuations, fresh implementations, and independent reviews.</p>
         </div>
         <ul class="offer-rows">
 @@MATCHER_ROWS@@
@@ -28,41 +38,76 @@
       </div>
     </section>
 
-    <section class="cell" aria-labelledby="backpressure-h">
+    <section id="backpressure" class="cell" aria-labelledby="backpressure-h">
       <div class="sec-intro">
         <h2 id="backpressure-h">Automatic backpressure keeps charity maintainers in command of the pace</h2>
         <p>Earlier token-donation experiments pushed dozens of unreviewed pull requests at overworked volunteers—in one 2026 drive, seventy-four out of seventy-eight submitted pull requests sat unmerged. Pro Bono Code enforces an explicit concurrency ceiling on every repository. The moment a charity’s open pull-request slots fill up, the switch throws automatically: new builds pause, and incoming donors are routed exclusively to review the pull requests already waiting in the queue.</p>
       </div>
+      <div class="signal-controls" aria-label="Interactive backpressure simulation">
+        <div class="signal-status" aria-live="polite">
+          <span class="signal-lamp" id="rail-lamp" aria-hidden="true"></span>
+          <strong id="rail-status-title">1 of 2 PR bays occupied — Build track active</strong>
+          <span class="sub" id="rail-status-note">New donor sessions route into PR Bay 2.</span>
+        </div>
+        <div class="signal-btns">
+          <button class="sig-btn" type="button" id="rail-cap-toggle" aria-pressed="false">Simulate reaching 2/2 PR cap</button>
+          <button class="sig-btn" type="button" id="rail-dispatch-once">Send donor session</button>
+        </div>
+      </div>
       <div class="schematic-wrap">
-        <svg viewBox="0 0 880 190" role="img" aria-label="Railway signalling diagram showing incoming donor sessions routed to open pull-request bays until max_open_prs is reached, then diverted onto the independent review track before human staff merge">
-          <rect width="880" height="190" style="fill:var(--alum)"/>
-          <line x1="30" y1="95" x2="206" y2="95" style="stroke:var(--ink)" stroke-width="3"/>
-          <circle cx="38" cy="95" r="7" style="fill:var(--red-fill)"/>
-          <text x="30" y="70" style="fill:var(--ink);font:700 13px var(--f-display)">Donor Session (Final 24h)</text>
-          <text x="30" y="122" style="fill:var(--sub);font:400 12px var(--f-body)">Executes locally on donor’s plan</text>
+        <svg id="railway-svg" viewBox="0 0 880 216" role="img" aria-label="Interactive railway signalling diagram showing incoming donor sessions routed to open pull-request bays until max_open_prs is reached, then diverted onto the independent review track before human staff merge">
+          <rect width="880" height="216" style="fill:var(--alum)"/>
+          <!-- Incoming main line -->
+          <path id="rail-path-in" d="M 38 108 L 196 108" fill="none" style="stroke:var(--ink)" stroke-width="3"/>
+          <circle cx="38" cy="108" r="6" style="fill:var(--ink)"/>
+          <text x="30" y="82" style="fill:var(--ink);font:700 13px var(--f-display)">Donor Session (Final 24h)</text>
+          <text x="30" y="135" style="fill:var(--sub);font:400 12px var(--f-body)">Executes locally on donor’s plan</text>
 
-          <rect x="202" y="72" width="140" height="46" style="fill:var(--white);stroke:var(--line)" stroke-width="2"/>
-          <text x="272" y="91" text-anchor="middle" style="fill:var(--ink);font:800 12.5px var(--f-display)">CAPACITY SWITCH</text>
-          <text x="272" y="109" text-anchor="middle" style="fill:var(--red-text);font:500 12px var(--f-mono)">max_open_prs: 2</text>
+          <!-- Upper Build Track (rail runs cleanly at y=24 above bay boxes so train never crosses text) -->
+          <g id="rail-group-build" class="rail-branch is-active">
+            <path id="rail-path-build" d="M 364 94 C 392 94, 394 24, 424 24 L 656 24 C 682 24, 686 108, 706 108" fill="none" style="stroke:var(--ink)" stroke-width="2.6"/>
+            <line x1="460" y1="24" x2="460" y2="40" style="stroke:var(--ink)" stroke-width="2.4"/>
+            <line x1="545" y1="24" x2="545" y2="40" style="stroke:var(--ink)" stroke-width="2.4"/>
+            <rect x="422" y="40" width="76" height="44" style="fill:var(--ink)"/>
+            <text x="460" y="66" text-anchor="middle" style="fill:var(--white);font:700 12px var(--f-display)">PR Bay 1</text>
+            <g id="rail-bay2-open">
+              <rect x="504" y="40" width="82" height="44" style="fill:var(--white);stroke:var(--line)" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="545" y="66" text-anchor="middle" style="fill:var(--ink);font:700 12px var(--f-display)">Bay 2 Open</text>
+            </g>
+            <g id="rail-bay2-filled">
+              <rect x="504" y="40" width="82" height="44" style="fill:var(--ink)"/>
+              <text x="545" y="66" text-anchor="middle" style="fill:var(--white);font:700 12px var(--f-display)">PR Bay 2</text>
+            </g>
+            <rect x="592" y="40" width="68" height="44" style="fill:var(--alum);stroke:var(--hair)" stroke-width="1.5"/>
+            <text x="626" y="66" text-anchor="middle" style="fill:var(--sub);font:700 12px var(--f-display)">Cap = 2</text>
+          </g>
 
-          <path d="M 342 84 C 372 84, 376 46, 408 46 L 656 46" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/>
-          <rect x="414" y="24" width="76" height="44" style="fill:var(--ink)"/>
-          <text x="452" y="50" text-anchor="middle" style="fill:var(--white);font:700 12px var(--f-display)">PR Bay 1</text>
-          <rect x="496" y="24" width="76" height="44" style="fill:var(--ink)"/>
-          <text x="534" y="50" text-anchor="middle" style="fill:var(--white);font:700 12px var(--f-display)">PR Bay 2</text>
-          <rect x="578" y="24" width="78" height="44" style="fill:var(--white);stroke:var(--line)" stroke-width="2" stroke-dasharray="4 3"/>
-          <text x="617" y="50" text-anchor="middle" style="fill:var(--ink);font:700 12px var(--f-display)">Cap Limit</text>
+          <!-- Lower Review Track (rail runs cleanly at y=132 above review box) -->
+          <g id="rail-group-review" class="rail-branch is-standby">
+            <path id="rail-path-review" d="M 364 122 C 392 122, 394 132, 424 132 L 656 132 C 682 132, 686 108, 706 108" fill="none" style="stroke:var(--blue-text)" stroke-width="2.6"/>
+            <line x1="541" y1="132" x2="541" y2="148" style="stroke:var(--blue-text)" stroke-width="2.4"/>
+            <rect x="422" y="148" width="238" height="48" style="fill:var(--white);stroke:var(--blue-text)" stroke-width="2"/>
+            <text x="541" y="168" text-anchor="middle" style="fill:var(--blue-text);font:700 12.5px var(--f-display)">At Cap: Review Track Only</text>
+            <text x="541" y="185" text-anchor="middle" style="fill:var(--sub);font:400 12px var(--f-body)">Second donor verifies tests &amp; diff</text>
+          </g>
 
-          <path d="M 342 106 C 372 106, 376 144, 408 144 L 656 144" fill="none" style="stroke:var(--blue-text)" stroke-width="2.5"/>
-          <rect x="410" y="121" width="248" height="46" style="fill:var(--white);stroke:var(--blue-text)" stroke-width="2"/>
-          <text x="534" y="140" text-anchor="middle" style="fill:var(--blue-text);font:700 12.5px var(--f-display)">At Cap: Review Track Only</text>
-          <text x="534" y="158" text-anchor="middle" style="fill:var(--sub);font:400 12px var(--f-body)">Second donor verifies tests &amp; diff</text>
+          <!-- Capacity Switch Box (widened to 168px so rotated blade clears max_open_prs: 2 with generous right padding) -->
+          <rect x="196" y="80" width="168" height="56" style="fill:var(--white);stroke:var(--line)" stroke-width="2"/>
+          <line id="rail-switch-blade" x1="210" y1="108" x2="234" y2="96" style="stroke:var(--red-fill)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="210" cy="108" r="3.5" style="fill:var(--ink)"/>
+          <text x="301" y="103" text-anchor="middle" style="fill:var(--ink);font:800 12px var(--f-display)">CAP SWITCH</text>
+          <text x="301" y="122" text-anchor="middle" style="fill:var(--red-text);font:500 12px var(--f-mono)">max_open_prs: 2</text>
 
-          <path d="M 656 46 C 682 46, 686 95, 706 95" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/>
-          <path d="M 658 144 C 682 144, 686 95, 706 95" fill="none" style="stroke:var(--blue-text)" stroke-width="2.5"/>
-          <rect x="706" y="67" width="154" height="56" style="fill:var(--red-fill)"/>
-          <text x="783" y="91" text-anchor="middle" style="fill:#FFFFFF;font:800 13px var(--f-display)">HUMAN MERGE</text>
-          <text x="783" y="109" text-anchor="middle" style="fill:#FFFFFF;font:400 12px var(--f-body)">Charity staff · Protected</text>
+          <!-- Human Merge Terminal -->
+          <rect id="rail-merge-box" x="706" y="80" width="154" height="56" style="fill:var(--red-fill)"/>
+          <text x="783" y="104" text-anchor="middle" style="fill:#FFFFFF;font:800 13px var(--f-display)">HUMAN MERGE</text>
+          <text x="783" y="122" text-anchor="middle" style="fill:#FFFFFF;font:400 12px var(--f-body)">Charity staff · Protected</text>
+
+          <!-- Live moving donor train token (WAAPI offset-path, parked at start node 38,108, hidden under reduced-motion) -->
+          <g id="rail-train" class="rail-train-token" aria-hidden="true">
+            <circle cx="0" cy="0" r="11" style="fill:currentColor;opacity:0.22"/>
+            <circle id="rail-train-core" cx="0" cy="0" r="6.5" style="fill:currentColor;stroke:var(--white)" stroke-width="2"/>
+          </g>
         </svg>
       </div>
     </section>

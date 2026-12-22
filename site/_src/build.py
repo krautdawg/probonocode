@@ -46,7 +46,22 @@ def layout(title, desc, body, section):
 <a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
   <header class="top">
-    <a class="mark" href="index.html" aria-label="Pro Bono Code, home"><span class="mark-dot" aria-hidden="true"></span>Pro Bono Code</a>
+    <a class="mark" href="index.html" aria-label="Pro Bono Code, home">
+      <svg class="sbb-clock" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" fill="var(--white)" stroke="var(--ink)" stroke-width="2"/>
+        <line x1="12" y1="3.2" x2="12" y2="5.2" stroke="var(--ink)" stroke-width="1.6"/>
+        <line x1="20.8" y1="12" x2="18.8" y2="12" stroke="var(--ink)" stroke-width="1.6"/>
+        <line x1="12" y1="20.8" x2="12" y2="18.8" stroke="var(--ink)" stroke-width="1.6"/>
+        <line x1="3.2" y1="12" x2="5.2" y2="12" stroke="var(--ink)" stroke-width="1.6"/>
+        <line x1="12" y1="12" x2="8.2" y2="9.2" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="square"/>
+        <line x1="12" y1="12" x2="12" y2="5.6" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="square"/>
+        <g class="sbb-sec">
+          <line x1="12" y1="14" x2="17.2" y2="8.8" stroke="var(--red-fill)" stroke-width="1.4"/>
+          <circle cx="17.2" cy="8.8" r="2.1" fill="var(--red-fill)"/>
+        </g>
+      </svg>
+      <span>Pro Bono Code</span>
+    </a>
     <nav class="main" aria-label="Main">{links()}</nav>
     <div class="head-actions">
       <a class="btn primary" href="install.html">Install plugin</a>

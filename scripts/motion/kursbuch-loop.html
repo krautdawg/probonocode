@@ -1,0 +1,676 @@
+<!doctype html>
+<!--
+  Pro Bono Code — Swiss Kursbuch Dispatch & Backpressure Loop (motion-lab contract)
+  Canvas: 1280x720 (16:9) · 24 fps · 8.0s = 192 frames (frames 0..191) · 120 BPM (16 beats = 4 bars)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pro Bono Code — Swiss Kursbuch Loop</title>
+<style>
+  @font-face {
+    font-family: 'Schibsted Grotesk';
+    font-style: normal;
+    font-weight: 500 900;
+    font-display: block;
+    src: url(../../site/assets/fonts/SchibstedGrotesk-500-900-latin.woff2) format('woff2');
+  }
+  @font-face {
+    font-family: 'Source Sans 3';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: block;
+    src: url(../../site/assets/fonts/SourceSans3-400-700-latin.woff2) format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: block;
+    src: url(../../site/assets/fonts/JetBrainsMono-400-500-latin.woff2) format('woff2');
+  }
+
+  :root {
+    --white: #FFFFFF;
+    --alum:  #EFF2F6;
+    --ink:   #10141A;
+    --sub:   #38414E;
+    --hair:  #C4CCD7;
+    --red:   #C42014;
+    --blue:  #0044A4;
+    --green: #0E5A33;
+    --green-bg: #E3F2EA;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html, body { margin: 0; background: #10141A; }
+
+  #stage {
+    position: relative;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    border: 4px solid var(--ink);
+    display: grid;
+    grid-template-rows: 78px 194px 1fr 10px;
+  }
+
+  /* Row 1: Masthead */
+  .mast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    border-bottom: 3px solid var(--ink);
+    background: var(--white);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    letter-spacing: -0.03em;
+  }
+  .brand-sub {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--sub);
+    margin-left: 8px;
+    letter-spacing: 0;
+  }
+  .week-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .days {
+    display: grid;
+    grid-template-columns: repeat(6, 44px) 118px;
+    gap: 2px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+  }
+  .day {
+    background: var(--white);
+    color: var(--sub);
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    padding: 7px 0;
+  }
+  .day.sun {
+    background: var(--red);
+    color: #FFFFFF;
+    font-weight: 800;
+  }
+  .quota-pill {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+    min-width: 96px;
+    text-align: right;
+  }
+
+  /* Row 2: Split Thesis + Live Dispatch Board */
+  .top-split {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .thesis {
+    padding: 26px 40px;
+    border-right: 3px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .thesis h1 {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+  .thesis p {
+    margin-top: 12px;
+    font-size: 18.5px;
+    line-height: 1.4;
+    color: var(--sub);
+  }
+
+  .status-cell {
+    background: var(--alum);
+    padding: 26px 38px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .status-card {
+    position: absolute;
+    inset: 26px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    will-change: transform, opacity;
+  }
+  .status-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .status-title {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .status-badge {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 5px 11px;
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .status-badge.blue { background: var(--blue); }
+  .status-badge.green { background: var(--green); }
+  .status-desc {
+    font-size: 18px;
+    line-height: 1.42;
+    color: var(--sub);
+  }
+  .status-desc strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Row 3: Full-Width Railway Signalling Stage */
+  .rail-stage {
+    padding: 22px 40px;
+    background: var(--white);
+    border-top: 3px solid var(--ink);
+    display: flex;
+    align-items: stretch;
+  }
+  .rail-frame {
+    flex: 1;
+    background: var(--alum);
+    border: 2.5px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .rail-frame svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Row 4: SBB Vermilion Foot Rule */
+  .foot-rule {
+    background: var(--red);
+  }
+
+  #hud {
+    position: fixed;
+    right: 10px;
+    top: 10px;
+    font: 12px monospace;
+    color: #0f0;
+    background: rgba(0,0,0,0.82);
+    padding: 5px 8px;
+    z-index: 99;
+  }
+  .render #hud { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Row 1: Masthead -->
+  <header class="mast">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="#FFFFFF" stroke="#10141A" stroke-width="2.5"/>
+        <line x1="16" y1="4" x2="16" y2="7" stroke="#10141A" stroke-width="2"/>
+        <line x1="28" y1="16" x2="25" y2="16" stroke="#10141A" stroke-width="2"/>
+        <line x1="16" y1="28" x2="16" y2="25" stroke="#10141A" stroke-width="2"/>
+        <line x1="4" y1="16" x2="7" y2="16" stroke="#10141A" stroke-width="2"/>
+        <line x1="16" y1="16" x2="10.5" y2="12" stroke="#10141A" stroke-width="2.4" stroke-linecap="square"/>
+        <line x1="16" y1="16" x2="16" y2="7.2" stroke="#10141A" stroke-width="2" stroke-linecap="square"/>
+        <g id="clock-sec">
+          <line x1="16" y1="18.5" x2="16" y2="8.2" stroke="#C42014" stroke-width="1.8"/>
+          <circle cx="16" cy="8.2" r="2.6" fill="#C42014"/>
+        </g>
+      </svg>
+      <span>Pro Bono Code</span>
+      <span class="brand-sub">Claude Code &amp; Codex Plugin</span>
+    </div>
+    <div class="week-strip">
+      <div class="days">
+        <span class="day">Mon</span><span class="day">Tue</span><span class="day">Wed</span>
+        <span class="day">Thu</span><span class="day">Fri</span><span class="day">Sat</span>
+        <span class="day sun">Sun · Last 24h</span>
+      </div>
+      <div class="quota-pill" id="quota-pill">28% left</div>
+    </div>
+  </header>
+
+  <!-- Row 2: Thesis + Dynamic Status Readout -->
+  <section class="top-split">
+    <div class="thesis">
+      <h1>Route the final hours of your weekly AI limit to non-profits.</h1>
+      <p>Local agents on your own plan. Capped PR queues so maintainers are never flooded.</p>
+    </div>
+    <div class="status-cell">
+      <div class="status-card" id="card-0">
+        <div class="status-top">
+          <span class="status-title">1 of 2 PR bays open</span>
+          <span class="status-badge">BUILD TRACK ACTIVE</span>
+        </div>
+        <p class="status-desc">Dispatching <strong>15% leftover quota</strong> to implement <strong>openverein #247</strong> on a two-hour GitHub lease.</p>
+      </div>
+      <div class="status-card" id="card-1">
+        <div class="status-top">
+          <span class="status-title">2 of 2 PR cap reached</span>
+          <span class="status-badge blue">DIVERTED TO REVIEW</span>
+        </div>
+        <p class="status-desc">New builds pause automatically. Next donor’s <strong>5% remainder</strong> audits tests &amp; diff safety on <strong>PR #5</strong>.</p>
+      </div>
+      <div class="status-card" id="card-2">
+        <div class="status-top">
+          <span class="status-title">Human maintainer merges</span>
+          <span class="status-badge green">PROTECTED MAIN</span>
+        </div>
+        <p class="status-desc">Charity staff merges verified code into production, freeing a pull-request bay for the next cycle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3: Swiss Railway Signalling Stage -->
+  <section class="rail-stage">
+    <div class="rail-frame">
+      <svg viewBox="0 0 1192 384">
+        <!-- Subtle architectural grid rule -->
+        <line x1="0" y1="192" x2="274" y2="192" stroke="#10141A" stroke-width="4"/>
+
+        <!-- Origin station -->
+        <rect x="34" y="152" width="194" height="80" fill="#FFFFFF" stroke="#10141A" stroke-width="2.5"/>
+        <circle cx="56" cy="176" r="6" fill="#C42014"/>
+        <text x="72" y="181" font-family="Schibsted Grotesk, sans-serif" font-size="14.5" font-weight="800" fill="#10141A">DONOR SESSION</text>
+        <text x="50" y="207" font-family="Source Sans 3, sans-serif" font-size="14" fill="#38414E">Own plan · Local gh auth</text>
+
+        <!-- Path segments for deterministic getPointAtLength -->
+        <path id="p-in" d="M 228 192 L 274 192" fill="none" stroke="#10141A" stroke-width="4"/>
+
+        <!-- Upper Build Branch (rail runs cleanly at y=44 above bay cards so train never occludes text) -->
+        <g id="branch-build">
+          <path id="p-build-to-bay" d="M 464 172 C 506 172, 508 44, 558 44 L 801 44" fill="none" stroke="#10141A" stroke-width="3.5"/>
+          <path d="M 801 44 L 880 44 C 926 44, 930 192, 968 192" fill="none" stroke="#10141A" stroke-width="3.5"/>
+          <line x1="632" y1="44" x2="632" y2="62" stroke="#10141A" stroke-width="3"/>
+          <line x1="801" y1="44" x2="801" y2="62" stroke="#10141A" stroke-width="3"/>
+
+          <!-- PR Bay 1 (Always occupied) -->
+          <rect x="556" y="62" width="152" height="74" fill="#10141A"/>
+          <text x="632" y="93" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">PR BAY 1 · FULL</text>
+          <text x="632" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#C4CCD7">PR #5 · CSV rota</text>
+
+          <!-- PR Bay 2 (Open -> Fills -> Releases) -->
+          <g id="bay2-open">
+            <rect x="722" y="62" width="158" height="74" fill="#FFFFFF" stroke="#10141A" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="801" y="93" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="15" font-weight="800" fill="#10141A">PR BAY 2 · OPEN</text>
+            <text x="801" y="116" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#38414E">Awaiting build</text>
+          </g>
+
+          <g id="bay2-occupied" style="opacity:0">
+            <rect x="722" y="62" width="158" height="74" fill="#10141A"/>
+            <text x="801" y="93" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">PR BAY 2 · FULL</text>
+            <text x="801" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#FFE0DC">openverein #247</text>
+          </g>
+        </g>
+
+        <!-- Lower Cobalt Review Branch (rail runs cleanly at y=246 above review station card) -->
+        <g id="branch-review">
+          <path id="p-review-full" d="M 464 212 C 504 212, 510 246, 556 246 L 880 246 C 922 246, 930 192, 968 192" fill="none" stroke="#0044A4" stroke-width="3.5"/>
+          <line x1="718" y1="246" x2="718" y2="264" stroke="#0044A4" stroke-width="3"/>
+          <rect x="556" y="264" width="324" height="74" fill="#FFFFFF" stroke="#0044A4" stroke-width="2.5"/>
+          <text x="718" y="295" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="15.5" font-weight="800" fill="#0044A4">AT CAP: INDEPENDENT REVIEW TRACK</text>
+          <text x="718" y="318" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="14" fill="#38414E">Second donor audits 4/4 tests &amp; diff safety</text>
+        </g>
+
+        <!-- Capacity Switch Housing -->
+        <rect x="274" y="146" width="190" height="92" fill="#FFFFFF" stroke="#10141A" stroke-width="3"/>
+        <line id="switch-blade" x1="290" y1="192" x2="322" y2="177" stroke="#C42014" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="290" cy="192" r="5" fill="#10141A"/>
+        <text x="395" y="185" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="15" font-weight="800" fill="#10141A">CAP SWITCH</text>
+        <text x="395" y="209" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500" fill="#C42014">max_open_prs: 2</text>
+
+        <!-- Human Merge Destination -->
+        <g id="merge-group">
+          <rect x="968" y="146" width="190" height="92" fill="#C42014"/>
+          <text x="1063" y="185" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">HUMAN MERGE</text>
+          <text x="1063" y="209" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="14" fill="#FFFFFF">Charity staff · Protected</text>
+        </g>
+
+        <!-- Merged Stamp Pill above Human Merge (aligned edge-to-edge with 190px merge box) -->
+        <g id="merged-stamp" style="opacity:0">
+          <rect x="968" y="96" width="190" height="38" fill="#0E5A33"/>
+          <text x="1063" y="120" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">PR #5 MERGED TO MAIN</text>
+        </g>
+
+        <!-- Train 1: Build Token (Vermilion) -->
+        <g id="train-1" style="opacity:0">
+          <circle cx="0" cy="0" r="17" fill="#C42014" opacity="0.22"/>
+          <circle cx="0" cy="0" r="10" fill="#C42014" stroke="#FFFFFF" stroke-width="3"/>
+        </g>
+
+        <!-- Train 2: Review Token (Cobalt) -->
+        <g id="train-2" style="opacity:0">
+          <circle cx="0" cy="0" r="17" fill="#0044A4" opacity="0.22"/>
+          <circle cx="0" cy="0" r="10" fill="#0044A4" stroke="#FFFFFF" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Row 4: SBB Vermilion Rule -->
+  <div class="foot-rule"></div>
+</div>
+<div id="hud"></div>
+
+<script>
+// ---------- motion-lab render contract ----------
+const MOTION = window.MOTION = {
+  width: 1280,
+  height: 720,
+  fps: 24,
+  duration: 8.0,   // 192 frames (0..191), 16 beats @ 120 BPM (4 bars)
+  loop: true,
+  bpm: 120,
+};
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const progress = (t, start, dur) => clamp((t - start) / dur);
+
+function cubicBezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = u => ((ax * u + bx) * u + cx) * u, sy = u => ((ay * u + by) * u + cy) * u;
+  const dx = u => (3 * ax * u + 2 * bx) * u + cx;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let u = x;
+    for (let i = 0; i < 8; i++) {
+      const e = sx(u) - x, d = dx(u);
+      if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break;
+      u -= e / d;
+    }
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30 && Math.abs(sx(u) - x) > 1e-6; i++) {
+      sx(u) < x ? lo = u : hi = u; u = (lo + hi) / 2;
+    }
+    return sy(u);
+  };
+}
+
+const ease = {
+  outExpo:    cubicBezier(0.16, 1, 0.3, 1),
+  outQuint:   cubicBezier(0.22, 1, 0.36, 1),
+  inOutQuart: cubicBezier(0.76, 0, 0.24, 1),
+  inExpo:     cubicBezier(0.7, 0, 0.84, 0),
+};
+
+function spring(t, { zeta = 0.78, freq = 2.2 } = {}) {
+  if (t <= 0) return 0;
+  const w = 2 * Math.PI * freq;
+  if (zeta >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  return 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + (zeta * w / wd) * Math.sin(wd * t));
+}
+
+const $ = id => document.getElementById(id);
+const pIn = $('p-in');
+const pBuild = $('p-build-to-bay');
+const pReview = $('p-review-full');
+const lenIn = pIn.getTotalLength();
+const lenBuild = pBuild.getTotalLength();
+const lenReview = pReview.getTotalLength();
+
+function pointOnComposite(pA, lA, pB, lB, k) {
+  const total = lA + lB;
+  const d = clamp(k) * total;
+  if (d <= lA) return pA.getPointAtLength(d);
+  return pB.getPointAtLength(Math.min(lB, d - lA));
+}
+
+/*
+  Choreography across 8.0s (16 beats @ 120 BPM, 0.5s/beat):
+  - Bar 1 (0.0s .. 2.0s): Build track active. Train 1 travels 0.15s..1.35s into PR Bay 2.
+    Bay 2 locks full at t = 1.30s..1.75s.
+  - Bar 2 (2.0s .. 4.0s): At t = 2.00s, Capacity Switch throws to Review Track (zeta=0.78, freq=2.4).
+    Status card crossfades to Card 1 ("2 of 2 PR cap reached"). Train 2 travels 2.25s..3.85s along Review Track into Human Merge.
+  - Bar 3 (4.0s .. 6.0s): At t = 3.90s, Human Merge pulses & Merged stamp lights up. Status card crossfades to Card 2.
+    At t = 4.75s..5.25s, Bay 2 releases back to Open (1/2).
+  - Bar 4 (6.0s .. 8.0s): At t = 5.80s..6.45s, Capacity Switch returns cleanly to Build Track, Merged stamp exits,
+    Status card returns to Card 0, holding crisp & motionless from t = 6.60s..8.00s for an exact Frame 191 -> Frame 0 seam.
+*/
+function sceneValues(t) {
+  // SBB clock ticks 16 steps around 360 deg (22.5 deg per beat = 0.5s)
+  const beatIdx = Math.floor(t / 0.5);
+  const beatLocal = t - beatIdx * 0.5;
+  const clockStep = clamp(spring(beatLocal, { zeta: 0.76, freq: 5.0 }), 0, 1.08);
+  const clockDeg = ((beatIdx - 1 + clockStep) * 22.5 + 360) % 360;
+
+  // Train 1 (Build dispatch: 0.15s -> 1.35s)
+  const t1Raw = progress(t, 0.15, 1.20);
+  const t1Pos = ease.inOutQuart(t1Raw);
+  const t1In = ease.outExpo(progress(t, 0.15, 0.18));
+  const t1Out = ease.inExpo(progress(t, 1.22, 0.16));
+  const train1Opacity = clamp(t1In * (1 - t1Out));
+
+  // Bay 2 occupancy (fills 1.25s..1.70s, releases 4.75s..5.20s)
+  const bayIn = clamp(ease.outExpo(progress(t, 1.25, 0.42)));
+  const bayOut = clamp(ease.inOutQuart(progress(t, 4.75, 0.45)));
+  const bay2Fill = clamp(bayIn * (1 - bayOut));
+
+  // Switch position: 0 = Build (-22 deg), 1 = Review (+22 deg)
+  // Throws at t = 2.00s, resets at t = 5.80s..6.40s
+  const swThrow = spring(t - 2.00, { zeta: 0.80, freq: 2.4 });
+  const swReset = ease.inOutQuart(progress(t, 5.80, 0.60));
+  const switchMix = t < 2.00 ? 0 : (t < 5.80 ? swThrow : lerp(swThrow, 0, swReset));
+  const switchClamped = clamp(switchMix);
+
+  // Train 2 (Review dispatch: 2.25s -> 3.85s)
+  const t2Raw = progress(t, 2.25, 1.60);
+  const t2Pos = ease.inOutQuart(t2Raw);
+  const t2In = ease.outExpo(progress(t, 2.25, 0.20));
+  const t2Out = ease.inExpo(progress(t, 3.70, 0.18));
+  const train2Opacity = clamp(t2In * (1 - t2Out));
+
+  // Human Merge pulse & stamp (arrives at 3.85s, stamp visible 3.90s..5.75s)
+  const mLocal = t - 3.85;
+  const mergeBump = (mLocal > 0 && mLocal < 0.7)
+    ? Math.sin(Math.min(1, mLocal / 0.36) * Math.PI) * Math.exp(-3.2 * mLocal) * 0.055
+    : 0;
+  const mergeScale = 1 + mergeBump;
+
+  const stampIn = ease.outExpo(progress(t, 3.90, 0.32));
+  const stampOut = ease.inExpo(progress(t, 5.55, 0.26));
+  const mergedStampOpacity = clamp(stampIn * (1 - stampOut));
+  const mergedStampY = lerp(10, 0, stampIn) - stampOut * 8;
+
+  // Status Card transitions: sequential fast exit (0.12s inExpo) -> crisp entrance (0.22s outExpo)
+  // Zero overlapping double-exposed text on any frame!
+  let c0Opacity = 0, c1Opacity = 0, c2Opacity = 0;
+  if (t < 1.92) {
+    c0Opacity = 1;
+  } else if (t < 2.04) {
+    c0Opacity = 1 - ease.inExpo(progress(t, 1.92, 0.12));
+  } else if (t < 3.88) {
+    c1Opacity = ease.outExpo(progress(t, 2.04, 0.22));
+  } else if (t < 4.00) {
+    c1Opacity = 1 - ease.inExpo(progress(t, 3.88, 0.12));
+  } else if (t < 5.96) {
+    c2Opacity = ease.outExpo(progress(t, 4.00, 0.22));
+  } else if (t < 6.08) {
+    c2Opacity = 1 - ease.inExpo(progress(t, 5.96, 0.12));
+  } else {
+    c0Opacity = ease.outExpo(progress(t, 6.08, 0.22));
+  }
+
+  // Quota readout string (tabular)
+  let quotaPct = 28;
+  if (t >= 1.30 && t < 3.85) quotaPct = 13;
+  else if (t >= 3.85 && t < 6.05) quotaPct = 8;
+
+  return {
+    clockDeg,
+    train1Pos: t1Pos,
+    train1Opacity,
+    bay2Fill,
+    switchMix,
+    switchClamped,
+    train2Pos: t2Pos,
+    train2Opacity,
+    mergeScale,
+    mergedStampOpacity,
+    mergedStampY,
+    cards: [c0Opacity, c1Opacity, c2Opacity],
+    quotaPct,
+  };
+}
+
+const elClock = $('clock-sec');
+const elQuota = $('quota-pill');
+const elCards = [$('card-0'), $('card-1'), $('card-2')];
+const elBranchBuild = $('branch-build');
+const elBranchReview = $('branch-review');
+const elBay2Open = $('bay2-open');
+const elBay2Occ = $('bay2-occupied');
+const elBlade = $('switch-blade');
+const elMerge = $('merge-group');
+const elStamp = $('merged-stamp');
+const elT1 = $('train-1');
+const elT2 = $('train-2');
+
+window.renderAt = function (t) {
+  const v = sceneValues(t);
+
+  elClock.setAttribute('transform', `rotate(${v.clockDeg.toFixed(2)} 16 16)`);
+  elQuota.textContent = `${v.quotaPct}% left`;
+
+  v.cards.forEach((op, idx) => {
+    const y = (1 - op) * 8;
+    elCards[idx].style.opacity = op.toFixed(4);
+    elCards[idx].style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+  });
+
+  // Branch emphasis
+  elBranchBuild.style.opacity = lerp(1.0, 0.42, v.switchClamped).toFixed(4);
+  elBranchReview.style.opacity = lerp(0.38, 1.0, v.switchClamped).toFixed(4);
+  elBay2Open.style.opacity = clamp(1 - v.bay2Fill * 1.6).toFixed(4);
+  elBay2Occ.style.opacity = clamp((v.bay2Fill - 0.35) / 0.65).toFixed(4);
+
+  // Mechanical switch blade: rotates around (290, 192) from 0 deg (pointing upper) to +50 deg (pointing lower)
+  const bladeDeg = v.switchMix * 50;
+  elBlade.setAttribute('transform', `rotate(${bladeDeg.toFixed(2)} 290 192)`);
+  elBlade.setAttribute('stroke', v.switchClamped > 0.5 ? '#0044A4' : '#C42014');
+
+  // Merge box pulse & stamp
+  elMerge.setAttribute('transform', `translate(1063 192) scale(${v.mergeScale.toFixed(4)}) translate(-1063 -192)`);
+  elStamp.style.opacity = v.mergedStampOpacity.toFixed(4);
+  elStamp.setAttribute('transform', `translate(0 ${v.mergedStampY.toFixed(2)})`);
+
+  // Train 1 position along pIn + pBuild
+  const pt1 = pointOnComposite(pIn, lenIn, pBuild, lenBuild, v.train1Pos);
+  elT1.style.opacity = v.train1Opacity.toFixed(4);
+  elT1.setAttribute('transform', `translate(${pt1.x.toFixed(2)} ${pt1.y.toFixed(2)})`);
+
+  // Train 2 position along pIn + pReview
+  const pt2 = pointOnComposite(pIn, lenIn, pReview, lenReview, v.train2Pos);
+  elT2.style.opacity = v.train2Opacity.toFixed(4);
+  elT2.setAttribute('transform', `translate(${pt2.x.toFixed(2)} ${pt2.y.toFixed(2)})`);
+};
+
+window.probe = t => sceneValues(t);
+
+// ---------- synthesized sound (Web Audio tactile Swiss station clicks, 250Hz-3.2kHz) ----------
+window.renderAudio = async function () {
+  const sr = 48000, len = Math.round(MOTION.duration * sr);
+  const ctx = new OfflineAudioContext(2, len, sr);
+
+  function relayClick(time, freqHz, gainVal, decaySec = 0.08) {
+    const osc = ctx.createOscillator();
+    const filt = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freqHz, time);
+    osc.frequency.exponentialRampToValueAtTime(freqHz * 0.55, time + decaySec);
+    filt.type = 'bandpass';
+    filt.frequency.value = freqHz * 1.4;
+    filt.Q.value = 1.8;
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(gainVal, time + 0.0005);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + decaySec);
+    osc.connect(filt).connect(g).connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + decaySec + 0.02);
+  }
+
+  // Subtle station clock tick on every beat (0.5s)
+  for (let b = 0; b < 16; b++) {
+    relayClick(b * 0.5, b % 4 === 0 ? 880 : 660, b % 4 === 0 ? 0.11 : 0.055, 0.045);
+  }
+  // Event accents: Bay 2 lock (1.30s), Switch throw (2.00s), Human Merge chime (3.90s), Switch reset (5.80s)
+  relayClick(1.30, 520, 0.22, 0.14);
+  relayClick(2.00, 440, 0.26, 0.16);
+  relayClick(3.90, 587.33, 0.24, 0.22);
+  relayClick(3.98, 880.00, 0.24, 0.26);
+  relayClick(5.80, 493.88, 0.16, 0.14);
+
+  return ctx.startRendering();
+};
+
+// ---------- ready / preview ----------
+window.motionReady = document.fonts.ready.then(() => { renderAt(0); });
+const isRender = new URLSearchParams(location.search).has('render');
+if (isRender) document.documentElement.classList.add('render');
+else window.motionReady.then(() => {
+  const N = Math.round(MOTION.duration * MOTION.fps);
+  let f = 0, playing = true, t0 = performance.now();
+  const show = () => {
+    renderAt(f / MOTION.fps);
+    $('hud').textContent = `frame ${f}/${N - 1}  t=${(f / MOTION.fps).toFixed(3)}s${playing ? '' : '  ⏸'}`;
+  };
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') playing = !playing;
+    else if (e.key === 'r') f = 0;
+    else if (e.key === 'ArrowRight') { playing = false; f = (f + 1) % N; }
+    else if (e.key === 'ArrowLeft') { playing = false; f = (f - 1 + N) % N; }
+    else return;
+    t0 = performance.now() - f / MOTION.fps * 1000; show(); e.preventDefault();
+  });
+  (function tick(now) {
+    if (playing) {
+      f = Math.floor((now - t0) / 1000 * MOTION.fps);
+      if (!MOTION.loop && f >= N) { f = N - 1; playing = false; }
+      f %= N;
+    }
+    show();
+    requestAnimationFrame(tick);
+  })(performance.now());
+});
+</script>
+</body>
+</html>
