@@ -1,52 +1,58 @@
-<!-- title:Install the plugin · Pro Bono Code|desc:Add the Pro Bono Code plugin to Claude Code. It asks once per week, in the last 24 hours before your limit resets.|section:install.html -->
-  <div class="wrap">
-    <div class="page-head">
-      <span class="index">install</span>
-      <h1>Add the Claude Code plugin</h1>
-      <p class="lede">One command in Claude Code, two in Codex. After that it stays silent until the last 24 hours of your weekly cycle.</p>
-    </div>
+<!-- title:Install the plugin · Pro Bono Code|desc:Set up Pro Bono Code in Claude Code, OpenAI Codex CLI, or any stdio MCP client in two minutes.|section:install.html -->
+    <section class="page-intro">
+      <h1>Install the plugin for Claude Code or Codex.</h1>
+      <p class="lede">Setup takes two minutes on any workstation with Node.js 20+ and the GitHub CLI authenticated. Once installed, the plugin stays silent until the final twenty-four hours of your weekly usage cycle.</p>
+    </section>
 
-    <div class="install pad">
-      <div>
-        <h2 class="h3">1. Install</h2>
-        <p class="muted" style="margin-top:var(--s3)"><b>Claude Code</b></p>
-        <div class="cmd" style="margin-top:var(--s2)"><code id="c1">/plugin install pro-bono-code --marketplace krautdawg/probonocode</code><button type="button" data-copy="#c1">Copy</button></div>
-        <p class="mono muted">Older versions: <code>/plugin marketplace add krautdawg/probonocode</code>, then <code>/plugin install pro-bono-code@probonocode</code>.</p>
-        <p class="muted" style="margin-top:var(--s4)"><b>Codex</b></p>
-        <div class="cmd" style="margin-top:var(--s2)"><code id="c2">codex plugin marketplace add krautdawg/probonocode</code><button type="button" data-copy="#c2">Copy</button></div>
-        <div class="cmd" style="margin-top:0"><code id="c3">codex plugin add pro-bono-code@probonocode</code><button type="button" data-copy="#c3">Copy</button></div>
-        <p class="mono muted">At the next start Codex asks you once to trust the plugin's hook. Choose "Trust all and continue", or review it first.</p>
+    <section class="grid-split-7-5">
+      <div class="cell">
+        <h2>Step-by-step workstation setup</h2>
 
-        <h2 class="h3" style="margin-top:var(--s5)">2. Set up once</h2>
-        <p class="muted">Ask your agent to "set up Pro Bono Code". It checks your GitHub login (<code>gh auth login</code>) and, in Claude Code, adds a small status line step so the plugin can see your weekly limit. Your existing status line keeps working.</p>
+        <h3 style="margin-top:26px">1. Add the plugin from the GitHub marketplace</h3>
+        <p class="sub" style="margin-top:8px">In <strong>Claude Code</strong> (current releases), run a single slash command:</p>
+        <div class="cmd"><code id="c1">/plugin install pro-bono-code --marketplace krautdawg/probonocode</code><button type="button" data-copy="#c1">Copy</button></div>
+        <p class="sub" style="font-size:var(--t-sm)">On earlier Claude Code builds, register the marketplace first with <code>/plugin marketplace add krautdawg/probonocode</code> and then run <code>/plugin install pro-bono-code@probonocode</code>.</p>
 
-        <h2 class="h3" style="margin-top:var(--s5)">3. Wait, or ask</h2>
-        <p class="muted">The question appears by itself near your reset. You can also ask any time. The plugin comes with three skills and an MCP server:</p>
-        <div class="scroll-x"><table class="log">
-          <thead><tr><th>Skill or tool</th><th>What it does</th></tr></thead>
-          <tbody>
-            <tr><td><code>pro-bono-code:donate</code></td><td>Budget, three offers, your confirmation, then the work loop with heartbeats and checkpoints</td></tr>
-            <tr><td><code>pro-bono-code:review-job</code></td><td>Review another donor's pull request with a small remainder</td></tr>
-            <tr><td><code>pro-bono-code:setup</code></td><td>GitHub login and the status line step</td></tr>
-            <tr><td><code>offers</code>, <code>claim</code>, <code>heartbeat</code>, <code>checkpoint</code>, <code>release</code>, <code>submit</code>, <code>review</code></td><td>MCP tools the skills use. Every write is a comment or review from your own GitHub account.</td></tr>
-          </tbody>
-        </table></div>
+        <p class="sub" style="margin-top:22px">In <strong>OpenAI Codex CLI</strong>, add the marketplace and install the plugin from your shell:</p>
+        <div class="cmd"><code id="c2">codex plugin marketplace add krautdawg/probonocode</code><button type="button" data-copy="#c2">Copy</button></div>
+        <div class="cmd"><code id="c3">codex plugin add pro-bono-code@probonocode</code><button type="button" data-copy="#c3">Copy</button></div>
+        <p class="sub" style="font-size:var(--t-sm)">On the next launch, Codex asks once whether to trust the session hook. Confirm after reviewing the script; Codex requires no status-line configuration because it records weekly rate-limit windows in its own local logs.</p>
+
+        <h3 style="margin-top:32px">2. Verify GitHub login and status line</h3>
+        <p class="sub" style="margin-top:8px">Ask your agent to <strong>“set up Pro Bono Code”</strong>. It verifies that <code>gh auth login</code> is active on your machine and, inside Claude Code, chains a lightweight status-line reader so the plugin can observe your weekly reset timestamp while preserving your existing status bar.</p>
+
+        <h3 style="margin-top:32px">3. Wait for Sunday night—or trigger manually any time</h3>
+        <p class="sub" style="margin-top:8px">The weekly prompt appears automatically once you enter the final 24 hours before reset. You can also ask in plain words at any time (for example, <em>“donate 15% of my remaining quota”</em> or <em>“review a Pro Bono Code pull request”</em>). Included skills and stdio MCP tools:</p>
+
+        <div class="scroll-x" style="margin-top:18px">
+          <table class="log">
+            <thead><tr><th>Skill or MCP tool</th><th>Responsibility</th></tr></thead>
+            <tbody>
+              <tr><td><code>pro-bono-code:donate</code></td><td>Sizes three offers against your remaining budget, confirms your choice, and runs the fork, draft-PR, heartbeat, checkpoint, and submission loop.</td></tr>
+              <tr><td><code>pro-bono-code:review-job</code></td><td>Audits another contributor’s open pull request when you have a compact 5–10% allowance remaining (refuses self-review).</td></tr>
+              <tr><td><code>pro-bono-code:setup</code></td><td>Verifies <code>gh auth</code> status and configures the non-destructive Claude Code status-line observer.</td></tr>
+              <tr><td><code>status</code>, <code>offers</code>, <code>claim</code>, <code>heartbeat</code>, <code>checkpoint</code>, <code>release</code>, <code>submit</code>, <code>review</code></td><td>Underlying zero-dependency stdio MCP tools (<code>node plugins/pro-bono-code/server/index.mjs</code>), usable directly in any MCP-capable client.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div class="side">
-        <h3>Requirements</h3>
-        <ul>
-          <li>Claude Pro, Max or Ultra, or a ChatGPT plan with Codex.</li>
-          <li>Node.js 20 or newer and the GitHub CLI.</li>
-          <li>A GitHub account.</li>
-          <li>For private non-profit repos: approval by that organisation.</li>
+
+      <aside class="cell alum">
+        <h2>Requirements &amp; local footprint</h2>
+        <h3 style="margin-top:24px">Prerequisites</h3>
+        <ul class="prose" style="margin-top:10px">
+          <li>A paid Claude plan (Pro, Max, or Ultra) with Claude Code, or a ChatGPT plan with Codex CLI.</li>
+          <li>Node.js 20 or newer installed locally.</li>
+          <li>The official <a href="https://cli.github.com">GitHub CLI</a> signed in to your GitHub account.</li>
+          <li>For private non-profit repositories: prior collaborator read approval from that charity.</li>
         </ul>
-        
-        <h3 style="margin-top:var(--s5)">What it reads</h3>
-        <ul>
-          <li>Your weekly usage percentage and reset time, on your machine only</li>
-          <li>Public GitHub data of listed repositories</li>
-          <li>Nothing from your other projects. The only request to us is the issue list from api.probonocode.org; your usage figures and GitHub token never leave your machine.</li>
+
+        <h3 style="margin-top:32px">Exact files &amp; network hosts touched</h3>
+        <ul class="prose" style="margin-top:10px">
+          <li><strong>Local disk only:</strong> reads your weekly usage percentage and reset time locally, and stores tiny cycle-consent state files under <code>~/.probonocode</code>.</li>
+          <li><strong>Zero access to your other repos:</strong> never scans or uploads code from the working directories where you run your day-to-day work.</li>
+          <li><strong>Two outbound destinations:</strong> fetches the public issue list from <code>api.probonocode.org</code> without sending any token, and posts leases, branches, and reviews directly to <code>api.github.com</code> using your own GitHub token.</li>
         </ul>
-      </div>
-    </div>
-  </div>
+        <p class="sub" style="margin-top:20px">Want to test the flow safely before taking a real charity task? Claim one of the practice issues in our <a href="org-krautdawg.html">public volunteer-rota sandbox</a>.</p>
+      </aside>
+    </section>

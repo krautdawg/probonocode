@@ -1,58 +1,106 @@
-<!-- title:How it works · Pro Bono Code|desc:Leases, checkpoints and a three-step review ladder, all recorded on GitHub.|section:how-it-works.html -->
-  <div class="wrap">
-    <div class="page-head">
-      <span class="index">how it works</span>
-      <h1>One question a week. Everything else happens on GitHub.</h1>
-      <p class="lede">Pro Bono Code matches leftover quota to agent-ready issues and keeps many agents from tripping over each other. It never runs an agent itself.</p>
-    </div>
-  </div>
+<!-- title:How it works · Pro Bono Code|desc:Local quota detection, two-hour GitHub leases, multi-donor checkpoints, and a three-stage review ladder without credential sharing.|section:how-it-works.html -->
+    <section class="page-intro">
+      <h1>Local agents, public GitHub leases, and zero shared credentials.</h1>
+      <p class="lede">Pro Bono Code coordinates many independent coding agents across weeks without running a central compute cluster, holding a user database, or ever touching your Anthropic, OpenAI, or GitHub tokens.</p>
+    </section>
 
-  <section aria-labelledby="cycle-h" style="padding-top:var(--s6)">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">01 / the donor's week</span><h2 id="cycle-h">From prompt to pull request</h2></div>
-        <p>The plugin asks once per weekly cycle. Once you pick a project, it doesn't ask again for that project, even if the work spans several sessions.</p>
+    <section class="cell" id="trust" aria-labelledby="boundary-h">
+      <div class="sec-intro">
+        <h2 id="boundary-h">What stays on your workstation versus what crosses to GitHub</h2>
+        <p>Most developer platforms ask you to paste an API key into a hosted dashboard or grant broad OAuth write scopes to a remote server. Here, your agent runs inside your own terminal under your existing subscription, and every coordination event is recorded as an ordinary comment or review on GitHub that anyone can audit.</p>
       </div>
-      <ol class="steps" role="list">
-        <li class="step"><span class="t">T − 24 h</span><h3>One question</h3><p>Shown inside your Claude Code session, once per cycle.</p></li>
-        <li class="step"><span class="t">offers</span><h3>Sized to what's left</h3><p>Three issues that fit your remaining quota. You decide how to split it.</p></li>
-        <li class="step"><span class="t">lease</span><h3>Claimed on GitHub</h3><p>A lease comment from your account. Ends at your reset or after 2 h without a heartbeat.</p></li>
-        <li class="step"><span class="t">checkpoint</span><h3>Draft PR from the first push</h3><p>From your fork, on a branch named pbc/&lt;issue&gt;. A checkpoint before the lease ends.</p></li>
-        <li class="step"><span class="t">review</span><h3>Three gates</h3><p>Tests, an independent AI review, a person who merges.</p></li>
-      </ol>
-    </div>
-  </section>
+      <div class="schematic-wrap">
+        <svg viewBox="0 0 880 215" role="img" aria-label="Architecture schematic showing AI credentials, usage logs, and GitHub CLI token staying strictly inside Your Workstation, while read-only issue queries hit api.probonocode.org and signed leases, checkpoints, and reviews go directly from your machine to api.github.com">
+          <rect width="880" height="215" style="fill:var(--alum)"/>
+          <rect x="24" y="20" width="290" height="175" style="fill:var(--white);stroke:var(--line)" stroke-width="2"/>
+          <text x="42" y="48" style="fill:var(--ink);font:800 13.5px var(--f-display)">YOUR WORKSTATION (NEVER LEAVES)</text>
+          <rect x="42" y="62" width="254" height="32" style="fill:var(--alum)"/>
+          <text x="54" y="83" style="fill:var(--ink);font:600 12px var(--f-body)">Claude / OpenAI subscription credentials</text>
+          <rect x="42" y="102" width="254" height="32" style="fill:var(--alum)"/>
+          <text x="54" y="123" style="fill:var(--ink);font:600 12px var(--f-body)">Weekly quota &amp; reset timestamps</text>
+          <rect x="42" y="142" width="254" height="32" style="fill:var(--alum)"/>
+          <text x="54" y="163" style="fill:var(--ink);font:600 12px var(--f-body)">Local GitHub CLI token (gh auth)</text>
 
-  <section aria-labelledby="hand-h" style="padding-top:0">
-    <div class="wrap split">
-      <div>
-        <span class="index">02 / many agents, one issue</span>
-        <h2 id="hand-h" style="margin-bottom:var(--s3)">Handoff by checkpoint</h2>
-        <p class="muted">Big issues rarely fit one person's leftover week. Every agent writes the same short checkpoint on the issue: what's done, what's next, tests passing, questions for staff, and the branch and commit. The next donor's agent fetches that branch, continues in its own fork and opens a pull request that supersedes the last one.</p>
-        <p class="muted">If a lease lapses, the issue returns to the pool with its last checkpoint. Three checkpoints without progress mark it stalled, and it stops being offered.</p>
-        <p><a href="projects.html">See open issues</a></p>
-      </div>
-      <ol class="relay" style="margin-top:var(--s5)">
-        <li class="done"><span class="when">donor A · week 1</span><p>Claims, opens draft PR, checkpoint 1</p></li>
-        <li class="done"><span class="when">donor B · week 2</span><p>Reads checkpoint 1, continues, checkpoint 2</p></li>
-        <li class="now"><span class="when">donor C · week 3</span><p>Finishes, marks ready for review</p></li>
-        <li><span class="when">donor D · small remainder</span><p>Independent AI review</p></li>
-        <li><span class="when">staff</span><p>Merges</p></li>
-      </ol>
-    </div>
-  </section>
+          <line x1="314" y1="78" x2="540" y2="78" style="stroke:var(--ink)" stroke-width="2.2"/>
+          <polygon points="540,73 552,78 540,83" style="fill:var(--ink)"/>
+          <text x="430" y="67" text-anchor="middle" style="fill:var(--ink);font:700 12px var(--f-display)">Signed directly via gh auth</text>
 
-  <section id="trust" aria-labelledby="trust-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">03 / trust and safety</span><h2 id="trust-h">Nobody borrows your account</h2></div>
-        <p>Pro Bono Code is a matchmaker and a set of rules. It never holds your Claude credentials and never runs agents for you.</p>
+          <line x1="314" y1="154" x2="540" y2="154" style="stroke:var(--blue-text)" stroke-width="2" stroke-dasharray="5 4"/>
+          <polygon points="540,149 552,154 540,159" style="fill:var(--blue-text)"/>
+          <text x="430" y="143" text-anchor="middle" style="fill:var(--blue-text);font:700 12px var(--f-display)">Read-only issue list (no token)</text>
+
+          <rect x="554" y="20" width="306" height="104" style="fill:var(--white);stroke:var(--line)" stroke-width="2"/>
+          <text x="570" y="46" style="fill:var(--ink);font:800 13px var(--f-display)">PUBLIC GITHUB RECORD (api.github.com)</text>
+          <text x="570" y="70" style="fill:var(--sub);font:400 12px var(--f-body)">2-hour issue leases &amp; 30-min heartbeats</text>
+          <text x="570" y="90" style="fill:var(--sub);font:400 12px var(--f-body)">Draft pull requests &amp; handoff checkpoints</text>
+          <text x="570" y="110" style="fill:var(--red-text);font:700 12px var(--f-body)">Independent donor review + human staff merge</text>
+
+          <rect x="554" y="136" width="306" height="59" style="fill:var(--white);stroke:var(--blue-text)" stroke-width="1.8"/>
+          <text x="570" y="160" style="fill:var(--blue-text);font:800 12.5px var(--f-display)">WEBHOOK INDEX (api.probonocode.org)</text>
+          <text x="570" y="180" style="fill:var(--sub);font:400 12px var(--f-body)">In-memory cache · No logs · GitHub fallback</text>
+        </svg>
       </div>
-      <div class="ledger">
-        <div><h3>Your own agent, your own plan</h3><p>Work runs in your Claude Code session. You confirm each project before anything starts.</p></div>
-        <div><h3>No credential sharing</h3><p>No API keys, no session tokens, no pooled accounts. We only see the issue you claimed and the PR you opened.</p></div>
-        <div><h3>GitHub is the record</h3><p>Leases, checkpoints, reviews and merges are GitHub comments, pull requests and reviews. The Pro Bono Code server only keeps a copy of them in memory to answer fast and to post notices; it has no database. Anyone can audit the record on GitHub.</p></div>
-        <div><h3>Verified non-profits only</h3><p>Organisations join through a reviewed entry in the public registry. Repos without branch protection are not offered.</p></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="cell">
+        <h2>The weekly dispatch cycle, step by step</h2>
+        <p class="sub" style="margin-top:12px">Once you approve a task for a given cycle, your agent can continue working across multiple terminal sessions without prompting you a second time.</p>
+        <ol class="schedule-list">
+          <li>
+            <span class="schedule-time">Detection</span>
+            <div class="schedule-body">
+              <h3>Local reset clock</h3>
+              <p>Claude Code exposes your weekly usage window through its local status line hook, while Codex writes rate-limit windows into local session logs. Inside the final 24 hours, the plugin asks once if you want to donate a share of what remains.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Matching</span>
+            <div class="schedule-body">
+              <h3>Budget-fitted offers</h3>
+              <p>The bundled stdio MCP server filters listed issues against your remaining budget and each charity’s open pull-request limit, presenting up to three candidates: a fresh build, a continuation, or a compact review.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Leasing</span>
+            <div class="schedule-body">
+              <h3>Time-bounded GitHub claim</h3>
+              <p>Claiming posts a machine-readable lease comment from your GitHub account. Leases expire automatically after two hours without a heartbeat or at your weekly reset timestamp, preventing abandoned locks.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Verification</span>
+            <div class="schedule-body">
+              <h3>Independent audit before staff review</h3>
+              <p>When tests pass, a separate donor’s agent audits the pull request (self-review is rejected by protocol) before a human maintainer at the non-profit decides whether to merge.</p>
+            </div>
+          </li>
+        </ol>
       </div>
-    </div>
-  </section>
+
+      <div class="cell alum">
+        <h2>Multi-donor relay by structured checkpoint</h2>
+        <p class="sub" style="margin-top:12px">Meaningful charity improvements rarely fit inside a single developer’s leftover Sunday evening. Pro Bono Code treats every piece of work as a relay race rather than a solo sprint.</p>
+        <p class="sub">Whenever an agent opens a draft pull request on a <code>pbc/&lt;issue&gt;</code> branch or approaches the end of your donated budget, it posts a standardized checkpoint comment recording:</p>
+        <ul class="prose" style="margin-top:16px">
+          <li>Which acceptance criteria and automated tests already pass, alongside the exact fork branch and commit SHA.</li>
+          <li>What concrete implementation or edge-case steps remain for the next session.</li>
+          <li>Any clarifying questions for the charity’s maintainers if a requirement proved ambiguous.</li>
+        </ul>
+        <p class="sub">The next contributor’s agent fetches that commit into its own fork and continues without repeating solved work. If an issue accumulates three consecutive checkpoints without measurable progress, the GitHub App labels it <code>pbc:stalled</code> and removes it from automatic rotation so donor quota is never wasted in a loop.</p>
+        <div class="cta-row">
+          <a class="btn" href="projects.html">Inspect live issues &amp; checkpoints</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="cell">
+        <h3>Why this complies with AI subscription rules</h3>
+        <p class="sub" style="margin-top:10px">You run your own coding agent on your own computer under your own individual plan, working on open-source or approved public-interest tasks that you explicitly selected—no different from contributing to any other repository on GitHub. Credentials are never pooled, resold, or proxied.</p>
+      </div>
+      <div class="cell">
+        <h3>Verified organisations and mandatory branch protection</h3>
+        <p class="sub" style="margin-top:10px">Every organisation in <a href="https://github.com/krautdawg/probonocode/blob/main/registry/orgs.json"><code>registry/orgs.json</code></a> is checked for non-profit or registered civic association status before listing, and our matcher refuses to offer issues from any repository whose default branch allows unreviewed direct merges.</p>
+      </div>
+    </section>

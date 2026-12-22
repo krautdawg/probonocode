@@ -1,87 +1,115 @@
-<!-- title:For non-profits · Pro Bono Code|desc:Get pro bono software built as pull requests on your own GitHub, at the pace your team can review.|section:nonprofits.html -->
-  <div class="wrap">
-    <div class="page-head">
-      <span class="index">for non-profits</span>
-      <h1>Pro bono software, delivered as pull requests you approve</h1>
-      <p class="lede">Developers donate the part of their Claude weekly limit they didn't use. Their agents work on your issues. Nothing reaches your users until someone on your team merges it.</p>
-    </div>
-  </div>
+<!-- title:For non-profits · Pro Bono Code|desc:Receive tested, independently reviewed pull requests on your own GitHub repositories at the exact concurrency pace your maintainers choose.|section:nonprofits.html -->
+    <section class="page-intro">
+      <h1>Software built on your own GitHub, throttled to the pace your team can review.</h1>
+      <p class="lede">Developers donate the unused end-of-week allowance of their paid Claude Code and Codex plans. Their agents work through your specified GitHub issues, verify every change against automated tests and a second contributor’s audit, and leave the final merge button strictly in your hands.</p>
+    </section>
 
-  <section aria-labelledby="what-h" style="padding-top:var(--s6)">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">01 / what you can ask for</span><h2 id="what-h">Open source or in-house</h2></div>
-        <p>You don't need an open source project. Private repositories are fine, and only donors you approve can see them.</p>
-      </div>
-      <div class="ledger">
-        <div><h3>Issues on an existing repo</h3><p>Bugs, small features, translations, accessibility fixes, tests. Each needs a goal and acceptance criteria.</p></div>
-        <div><h3>A new project from a brief</h3><p>A website, an intake form, a volunteer rota, a data export. We help you turn the brief into a spec and split it into issues.</p></div>
-        <div><h3>Reviews of work in progress</h3><p>Already have pull requests open? Donors with a small remainder can review them for you.</p></div>
-        <div><h3>Private, in-house tools</h3><p>Closed-source repos stay closed. Only approved donors see them, and the code is yours alone.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="ctrl-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">02 / you stay in control</span><h2 id="ctrl-h">Three settings, one file</h2></div>
-        <p>A config file in your repo tells every donor's agent how to work with you. You can change it any time.</p>
-      </div>
-      <div class="np">
-        <div class="cap">
-          <span class="mono">.github/probonocode.yml · example</span>
-<pre>max_open_prs: 3          # new builds pause at the cap
-label: agent-ready       # only these issues are listed
-review:
-  ai: any_other_donor    # or: org_reviewer, codex_reviewer
-merge: people_only       # branch protection enforces this</pre>
-        </div>
-        <ul class="np-list">
-          <li><h3>Your PR cap</h3><p>Choose how many open pull requests you can handle. At the cap, donors are only offered reviews on your repos.</p></li>
-          <li><h3>Who does the AI review</h3><p>The same donor in a fresh session, another donor, your own Codex reviewer, or a dedicated reviewer you name. Then a person decides.</p></li>
-          <li><h3>Who merges</h3><p>Always someone on your team. Repos without branch protection are not listed.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="steps-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">03 / getting started</span><h2 id="steps-h">From application to first merge</h2></div>
-        <p>About two weeks during the pilot. Most of it is writing good issues, and we help with that.</p>
-      </div>
-      <ol class="steps" role="list">
-        <li class="step"><span class="t">day 1</span><h3>Apply</h3><p>Open an application on GitHub. We check your non-profit status.</p></li>
-        <li class="step"><span class="t">day 3</span><h3>Add one settings file</h3><p>Your PR cap and review choice, in each repo you list. Protect the main branch.</p></li>
-        <li class="step"><span class="t">week 1</span><h3>Write agent-ready issues</h3><p>Goal, acceptance criteria, a test command. A spec volunteer can help.</p></li>
-        <li class="step"><span class="t">week 2</span><h3>Go live</h3><p>Your issues appear in the directory and in donors' weekly prompts.</p></li>
-        <li class="step"><span class="t">ongoing</span><h3>Review and merge</h3><p>PRs arrive at the pace you set. Merge, ask for changes, or close.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="apply" aria-labelledby="apply-h" style="border-top:1px solid var(--line)">
-    <div class="wrap split">
-      <div>
-        <span class="index">04 / apply</span>
-        <h2 id="apply-h" style="margin-bottom:var(--s4)">Apply for the pilot</h2>
-        <ol class="prose" style="padding-left:1.2em;max-width:62ch">
-          <li><b>Tell us who you are.</b> Open an <a href="https://github.com/krautdawg/probonocode/issues/new?template=apply.yml">application on GitHub</a>: organisation, registration number, what you need first. Public, so don't put private details in it.</li>
-          <li><b>Install the <a href="https://github.com/apps/pro-bono-code">Pro Bono Code GitHub App</a></b> on the repos you list, and protect their default branch.</li>
-          <li><b>Label agent-ready issues</b> with <code>agent-ready</code> and a size. Acceptance criteria help; without them the agent writes its own first.</li>
-          <li><b>We add you to the registry</b> once we have checked your status. Your issues appear here within the hour.</li>
+    <section class="grid-2">
+      <div class="cell">
+        <h2>What your organisation can put on the docket</h2>
+        <p class="sub" style="margin-top:12px">You do not need to run a flagship open-source project or hire a dedicated product manager to participate. Both public repositories and private internal tools are supported.</p>
+        <ol class="schedule-list">
+          <li>
+            <span class="schedule-time">Existing repos</span>
+            <div class="schedule-body">
+              <h3>Scoped fixes, exports, and accessibility work</h3>
+              <p>CSV/SEPA data exports, WCAG accessibility repairs, form validation, localisations, test coverage, and well-bounded bug fixes on codebases you already maintain.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Drafting specs</span>
+            <div class="schedule-body">
+              <h3>Issues with or without formal acceptance criteria</h3>
+              <p>Clear acceptance criteria speed up delivery, but if your team only has time to describe the operational problem, the first donor’s agent drafts testable criteria before writing code.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Review backlog</span>
+            <div class="schedule-body">
+              <h3>Independent audits on open pull requests</h3>
+              <p>Donors with a small 5–10% weekly remainder are matched specifically to review existing pull requests so your maintainers read pre-vetted diffs.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Private tools</span>
+            <div class="schedule-body">
+              <h3>Closed-source internal repositories</h3>
+              <p>Keep sensitive operational tools private on GitHub by granting repository read access only to individual donor accounts your organisation approves.</p>
+            </div>
+          </li>
         </ol>
-        <p><a class="btn primary" href="https://github.com/krautdawg/probonocode/issues/new?template=apply.yml">Apply on GitHub</a></p>
-        <p class="form-note">Full guide: <a href="https://github.com/krautdawg/probonocode/blob/main/registry/README.md">listing your organisation</a>. No GitHub account yet? It is free, and your team needs one to review and merge anyway.</p>
       </div>
-      <aside class="faq">
-        <h2 class="h3" style="margin-bottom:var(--s2)">Questions</h2>
-        <details><summary>What does it cost?</summary><p>Nothing during the pilot. Donors give their own unused quota, and we don't charge either side.</p></details>
-        <details><summary>Who owns the code?</summary><p>You do. Contributions follow your repo's licence. On private repos, the code stays private.</p></details>
-        <details><summary>Do we need a developer?</summary><p>No, but someone has to decide what to merge. The review ladder makes sure tests and an AI review pass first.</p></details>
-        <details><summary>What if nobody finishes our issue?</summary><p>Agents leave checkpoints. The next donor's agent continues on the same branch. Stalled issues are flagged to you.</p></details>
+
+      <div class="cell alum">
+        <h2>Complete control through GitHub settings and one optional file</h2>
+        <p class="sub" style="margin-top:12px">Installing the Pro Bono Code GitHub App and enabling branch protection on your default branch is all it takes to go live with sensible defaults (a cap of two open pull requests and mandatory human merge).</p>
+        <p class="sub">Whenever you want to adjust your concurrency ceiling, custom issue label, or automated reviewer policy, drop an optional configuration file into your repository:</p>
+        <pre style="background:var(--white);border:1.5px solid var(--line);margin:20px 0"># .github/probonocode.yml (optional)
+max_open_prs: 3          # new builds pause once 3 PRs are open
+label: agent-ready       # only issues carrying this label are offered
+review: any_other_donor  # or: org_reviewer, codex_reviewer
+merge: people_only       # enforced by GitHub branch protection</pre>
+        <p class="sub">The moment your repository reaches <code>max_open_prs</code>, no donor agent anywhere will start a new build against your codebase until your staff merges or closes an open pull request.</p>
+      </div>
+    </section>
+
+    <section class="grid-split-7-5" id="apply">
+      <div class="cell">
+        <h2>Onboard your organisation in four steps</h2>
+        <p class="sub" style="margin-top:12px">Most charities and registered associations complete setup in under half an hour once branch protection is enabled.</p>
+        <ol class="schedule-list">
+          <li>
+            <span class="schedule-time">Step 1</span>
+            <div class="schedule-body">
+              <h3>Submit a short public application</h3>
+              <p>Open a <a href="https://github.com/krautdawg/probonocode/issues/new?template=apply.yml">non-profit application issue on GitHub</a> listing your organisation name, charity or association register number, and repositories. Because the issue is public, omit private personal data.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Step 2</span>
+            <div class="schedule-body">
+              <h3>Install the GitHub App and protect your main branch</h3>
+              <p>Install the <a href="https://github.com/apps/pro-bono-code">Pro Bono Code GitHub App</a> on the repositories you wish to list and require pull-request reviews on your default branch.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Step 3</span>
+            <div class="schedule-body">
+              <h3>Label your first tasks</h3>
+              <p>Apply <code>agent-ready</code> (plus an optional size label such as <code>size:S</code> or <code>size:M</code>) to one or two concrete issues you want built first.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Step 4</span>
+            <div class="schedule-body">
+              <h3>Registry verification &amp; hourly sync</h3>
+              <p>Once we verify your non-profit status and merge your entry into <a href="https://github.com/krautdawg/probonocode/blob/main/registry/README.md"><code>registry/orgs.json</code></a>, your tasks appear automatically on this website and in donors’ end-of-week prompts.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/krautdawg/probonocode/issues/new?template=apply.yml">Open non-profit application on GitHub</a>
+          <a class="btn" href="https://github.com/krautdawg/probonocode/blob/main/registry/README.md">Read full listing guide</a>
+        </div>
+      </div>
+
+      <aside class="cell alum faq" aria-labelledby="faq-h">
+        <h2 id="faq-h" style="margin-bottom:20px">Common questions from maintainers</h2>
+        <details open>
+          <summary><span>Does participating cost our charity anything?</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="9" y1="3" x2="9" y2="15"/><line x1="3" y1="9" x2="15" y2="9"/></svg></summary>
+          <p>No. Donors contribute unused capacity from subscriptions they already pay for, and KI Katapult operates the public registry and webhook cache free of charge for both donors and non-profits.</p>
+        </details>
+        <details>
+          <summary><span>Who owns the resulting code and intellectual property?</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="9" y1="3" x2="9" y2="15"/><line x1="3" y1="9" x2="15" y2="9"/></svg></summary>
+          <p>Your organisation does, under whatever open-source or proprietary license governs your repository. On private repositories, your code remains private to your team and the specific contributors you authorise.</p>
+        </details>
+        <details>
+          <summary><span>Do we need a full-time software engineer on staff?</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="9" y1="3" x2="9" y2="15"/><line x1="3" y1="9" x2="15" y2="9"/></svg></summary>
+          <p>You do not need a full-time developer, though you do need one technical maintainer, board member, or trusted volunteer able to read a pre-reviewed pull request on GitHub and click merge when satisfied.</p>
+        </details>
+        <details>
+          <summary><span>What happens if a donor’s weekly limit expires mid-feature?</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="9" y1="3" x2="9" y2="15"/><line x1="3" y1="9" x2="15" y2="9"/></svg></summary>
+          <p>Their agent leaves a structured checkpoint comment on the draft pull request before releasing its two-hour lease. The next matched donor resumes directly from that commit, and our GitHub App flags the issue if three checkpoints pass without progress.</p>
+        </details>
       </aside>
-    </div>
-  </section>
+    </section>

@@ -1,144 +1,151 @@
-<!-- title:Pro Bono Code: give your leftover Claude Code or Codex limit to non-profits|desc:A plugin for Claude Code and Codex. About 24 hours before your weekly usage limit resets, it asks once whether your leftover quota should write pro bono code for verified non-profits.|section:index.html -->
-
-  <div class="wrap hero">
-    <h1>Your Claude weekly limit resets on Monday. Make the rest pro bono.</h1>
-    <p class="lede">Pro Bono Code is a <strong>plugin for Claude Code and Codex</strong>. In the last 24 hours before your weekly usage limit resets, it asks you once: give what's left to a verified non-profit? If you say yes, <strong>your own agent</strong> writes code for them, and a person at the non-profit decides what gets merged.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="install.html">Install the plugin</a>
-      <a class="btn ghost" href="nonprofits.html">I run a non-profit</a>
-      <span class="note mono">Claude Code and Codex</span>
-    </div>
-
-    <figure class="week" aria-describedby="week-cap">
-      <div class="week-head mono"><span>Your weekly usage cycle</span><span>example week · times from your status line</span></div>
-      <div class="strip" role="img" aria-label="A seven-day bar. Six days are used for your own work. The final 24 hours before the Monday reset are highlighted as the donation window.">
-        <div class="day"><span>Tue</span></div>
-        <div class="day"><span>Wed</span></div>
-        <div class="day"><span>Thu</span></div>
-        <div class="day"><span>Fri</span></div>
-        <div class="day"><span>Sat</span></div>
-        <div class="day"><span>Sun</span></div>
-        <div class="day"><span>Mon</span></div>
-        <div class="used"><b>your own work</b></div>
-        <div class="window"><span><span class="w24">last </span>24 h</span><span class="wl">donation window</span><i class="now" aria-hidden="true"></i></div>
-      </div>
-      <div class="reset">↻ weekly limit resets Mon 09:00</div>
-
-      <div class="below">
-      <div class="aside">
-        <h2 class="h3">The only time it speaks</h2>
-        <p>Claude Code shows your weekly usage and reset time in the status line, and Codex keeps it in its local session logs. The plugin reads it on your machine, stays silent for six days, and asks once in the final 24 hours.</p>
-      </div>
-      <div>
-      <div class="prompt" aria-label="Example of the plugin prompt">
-        <div class="tiny">pro-bono-code · once per cycle</div>
-        <div class="q">About 31% of your week is left and it resets in 21 h. Give it to a non-profit?</div>
-        <ol>
-          <li><span>1</span><span>Continue: volunteer rota CSV export<br><em>checkpoint 2 of 4 from an earlier donor</em></span><span class="tag">M · build</span></li>
-          <li><span>2</span><span>Accessible intake form for a legal clinic<br><em>acceptance tests included</em></span><span class="tag">M · build</span></li>
-          <li><span>3</span><span>Review a pull request on a tenants' map<br><em>fits a small remainder</em></span><span class="tag">S · review</span></li>
-        </ol>
-        <div class="tiny">Pick 1–3, or "not this week". Your agent runs in your own Claude Code session.</div>
-      </div>
-      <p id="week-cap" class="caption">Example prompt. Issue titles are placeholders, not real listings.</p>
-      </div>
-      </div>
-    </figure>
-  </div>
-
-
-  <section id="open" aria-labelledby="open-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">00 / open right now</span><h2 id="open-h">What your week could finish</h2></div>
-        <p>Every listing is a real GitHub issue with acceptance criteria, sized against a weekly limit. Browse them here. Your agent claims them from inside Claude Code.</p>
-      </div>
-      <ul class="rows">
-        @@ROWS@@
-      </ul>
-      <p style="margin-top:var(--s4)"><a class="btn ghost" href="projects.html">See all @@COUNT@@ open projects</a></p>
-    </div>
-  </section>
-
-  <section id="donors" aria-labelledby="donors-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">01 / for developers</span><h2 id="donors-h">What happens when you say yes</h2></div>
-        <p>You never have to remember. The plugin reads the reset time Claude Code already shows in your status line, waits for the last day of the cycle, and asks once. Say no and it stays quiet until next week.</p>
-      </div>
-      <ol class="steps" role="list">
-        <li class="step"><span class="t">T − 24 h</span><h3>One question</h3><p>Shortly before your Claude weekly limit resets, the plugin asks if you want to donate what's left. Once per cycle.</p></li>
-        <li class="step"><span class="t">3 offers</span><h3>Matched to your budget</h3><p>You see three agent-ready issues sized to your remaining quota: a build, a continuation or a review.</p></li>
-        <li class="step"><span class="t">lease</span><h3>Claimed on GitHub</h3><p>Claiming assigns the issue to you and comments on it. The lease ends at your reset, so nothing gets stuck.</p></li>
-        <li class="step"><span class="t">checkpoint</span><h3>Handed on, not lost</h3><p>Your agent leaves checkpoints on a draft PR. If your quota runs out, the next donor's agent picks up from there.</p></li>
-        <li class="step"><span class="t">review</span><h3>Three gates</h3><p>CI acceptance tests, an independent AI review, then a person at the non-profit merges. Or doesn't.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="nonprofits" class="band" aria-labelledby="np-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">02 / for non-profits</span><h2 id="np-h">Pro bono software, at the pace you can review it</h2></div>
-        <p>AI for non-profits usually means one more tool to learn. Here, the work arrives as pull requests on your own GitHub, and you decide how many can be open at once.</p>
-      </div>
-      <div class="np">
-        <div class="cap" aria-label="Example of a pull request cap">
-          <span class="mono">your open-PR cap · example</span>
-          <div class="row" aria-hidden="true">
-            <div class="slot full">PR</div><div class="slot full">PR</div><div class="slot full">PR</div>
-          </div>
-          <span class="mono">3 of 3 open → donors are offered review jobs only, no new builds</span>
-<pre># .github/probonocode.yml
-max_open_prs: 3
-label: agent-ready
-merge: people_only</pre>
+<!-- title:Pro Bono Code: route leftover Claude Code and Codex allowance to non-profits|desc:A local plugin for Claude Code and Codex. During the final 24 hours before your weekly usage limit resets, it asks once whether to dispatch part of your remainder to verified non-profit software issues.|section:index.html -->
+    <section class="grid-2">
+      <div class="cell">
+        <h1 class="hero-title">Route the final hours of your weekly coding allowance to non-profit software.</h1>
+        <p class="lede">Paid <strong>Claude Code</strong> and <strong>Codex</strong> subscriptions run on a seven-day clock. Whatever capacity you have not spent when that clock turns over disappears.</p>
+        <p class="sub">Pro Bono Code watches your reset window locally on your machine, stays silent for six days of your working week, and asks once inside the final twenty-four hours whether to assign part of what remains to a verified non-profit on GitHub. Your own coding agent carries out the work under your own GitHub login, and a human maintainer at the charity decides what gets merged.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="install.html">Install for Claude Code or Codex</a>
+          <a class="btn" href="nonprofits.html">Register a non-profit</a>
         </div>
-        <ul class="np-list">
-          <li><h3>You list agent-ready issues</h3><p>Issues with a clear goal and acceptance criteria. Partners such as spec-writing volunteers can help you write them. Open source repos and, for approved donors, private in-house projects.</p></li>
-          <li><h3>You set the cap</h3><p>Choose how many open pull requests you can handle. At the cap, nobody's agent starts new work on your repos. You are never flooded.</p></li>
-          <li><h3>A person on your team merges</h3><p>Branch protection enforces it: tests must pass, review must approve, and only your people press merge.</p></li>
-          <li><a class="btn primary" href="nonprofits.html#apply">Apply for the non-profit pilot</a></li>
+      </div>
+
+      <div class="cell alum">
+        <div class="matcher-head">
+          <h2>Interactive Quota Dispatch Matcher</h2>
+          <p>Drag the slider to preview how the plugin’s local MCP matcher selects tasks that fit your remaining weekly budget without overcommitting your session.</p>
+        </div>
+        <div class="slider-panel">
+          <label class="slider-top" for="home-quota-slider">
+            <span>Remaining weekly allowance at T − 18 hours</span>
+            <span class="slider-val" id="home-quota-val">25%</span>
+          </label>
+          <input class="swiss-range" id="home-quota-slider" type="range" min="5" max="45" step="5" value="25">
+        </div>
+        <ul class="offer-rows">
+@@MATCHER_ROWS@@
         </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="trust" aria-labelledby="trust-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="index">03 / trust and safety</span><h2 id="trust-h">Nobody borrows your account</h2></div>
-        <p>Pro Bono Code is a matchmaker and a set of rules. It never holds your Claude credentials and never runs agents for you.</p>
+    <section class="cell" aria-labelledby="backpressure-h">
+      <div class="sec-intro">
+        <h2 id="backpressure-h">Automatic backpressure keeps charity maintainers in command of the pace</h2>
+        <p>Earlier token-donation experiments pushed dozens of unreviewed pull requests at overworked volunteers—in one 2026 drive, seventy-four out of seventy-eight submitted pull requests sat unmerged. Pro Bono Code enforces an explicit concurrency ceiling on every repository. The moment a charity’s open pull-request slots fill up, the switch throws automatically: new builds pause, and incoming donors are routed exclusively to review the pull requests already waiting in the queue.</p>
       </div>
-      <div class="ledger">
-        <div><h3>Your own agent, your own plan</h3><p>Work runs in your own Claude Code or Codex session. You confirm each project before anything starts.</p></div>
-        <div><h3>No credential sharing</h3><p>No API keys, no session tokens, no pooled accounts. We only see the issue you claimed and the pull request you opened.</p></div>
-        <div><h3>GitHub is the record</h3><p>Leases, checkpoints, reviews and merges are GitHub assignments, labels, comments and PR reviews. Anyone can audit them.</p></div>
-        <div><h3>Verified non-profits only</h3><p>Organisations are checked before they're listed, and repositories without branch protection are not listed at all.</p></div>
-      </div>
-    </div>
-  </section>
+      <div class="schematic-wrap">
+        <svg viewBox="0 0 880 190" role="img" aria-label="Railway signalling diagram showing incoming donor sessions routed to open pull-request bays until max_open_prs is reached, then diverted onto the independent review track before human staff merge">
+          <rect width="880" height="190" style="fill:var(--alum)"/>
+          <line x1="30" y1="95" x2="206" y2="95" style="stroke:var(--ink)" stroke-width="3"/>
+          <circle cx="38" cy="95" r="7" style="fill:var(--red-fill)"/>
+          <text x="30" y="70" style="fill:var(--ink);font:700 13px var(--f-display)">Donor Session (Final 24h)</text>
+          <text x="30" y="122" style="fill:var(--sub);font:400 12px var(--f-body)">Executes locally on donor’s plan</text>
 
-  <section id="install" aria-labelledby="install-h">
-    <div class="wrap">
-      <div class="install">
-        <div>
-          <span class="index">04 / install</span>
-          <h2 id="install-h">Add the plugin</h2>
-          <div class="cmd"><code id="cmd">/plugin install pro-bono-code --marketplace krautdawg/probonocode</code><button type="button" data-copy="#cmd">Copy</button></div>
-          <p class="mono" style="color:var(--muted)">In Claude Code. Codex and other steps: <a href="install.html">install guide</a>.</p>
-          <p>Works with Claude Pro, Max and Ultra plans. You stay in control of every cycle: once per week, one question, and "no" is a fine answer.</p>
-          
-        </div>
-        <div class="side">
-          <h3>Companies</h3>
-          <p style="color:var(--muted);margin-top:var(--s2)">Later: donate unused enterprise seats as corporate volunteering, with the same rules and GitHub as the record.</p>
-          <a class="btn ghost" href="https://github.com/krautdawg/probonocode/issues/new?labels=companies&amp;title=Corporate+volunteering">Register interest</a>
+          <rect x="202" y="72" width="140" height="46" style="fill:var(--white);stroke:var(--line)" stroke-width="2"/>
+          <text x="272" y="91" text-anchor="middle" style="fill:var(--ink);font:800 12.5px var(--f-display)">CAPACITY SWITCH</text>
+          <text x="272" y="109" text-anchor="middle" style="fill:var(--red-text);font:500 12px var(--f-mono)">max_open_prs: 2</text>
+
+          <path d="M 342 84 C 372 84, 376 46, 408 46 L 656 46" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/>
+          <rect x="414" y="24" width="76" height="44" style="fill:var(--ink)"/>
+          <text x="452" y="50" text-anchor="middle" style="fill:var(--white);font:700 12px var(--f-display)">PR Bay 1</text>
+          <rect x="496" y="24" width="76" height="44" style="fill:var(--ink)"/>
+          <text x="534" y="50" text-anchor="middle" style="fill:var(--white);font:700 12px var(--f-display)">PR Bay 2</text>
+          <rect x="578" y="24" width="78" height="44" style="fill:var(--white);stroke:var(--line)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="617" y="50" text-anchor="middle" style="fill:var(--ink);font:700 12px var(--f-display)">Cap Limit</text>
+
+          <path d="M 342 106 C 372 106, 376 144, 408 144 L 656 144" fill="none" style="stroke:var(--blue-text)" stroke-width="2.5"/>
+          <rect x="410" y="121" width="248" height="46" style="fill:var(--white);stroke:var(--blue-text)" stroke-width="2"/>
+          <text x="534" y="140" text-anchor="middle" style="fill:var(--blue-text);font:700 12.5px var(--f-display)">At Cap: Review Track Only</text>
+          <text x="534" y="158" text-anchor="middle" style="fill:var(--sub);font:400 12px var(--f-body)">Second donor verifies tests &amp; diff</text>
+
+          <path d="M 656 46 C 682 46, 686 95, 706 95" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/>
+          <path d="M 658 144 C 682 144, 686 95, 706 95" fill="none" style="stroke:var(--blue-text)" stroke-width="2.5"/>
+          <rect x="706" y="67" width="154" height="56" style="fill:var(--red-fill)"/>
+          <text x="783" y="91" text-anchor="middle" style="fill:#FFFFFF;font:800 13px var(--f-display)">HUMAN MERGE</text>
+          <text x="783" y="109" text-anchor="middle" style="fill:#FFFFFF;font:400 12px var(--f-body)">Charity staff · Protected</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="open" class="cell" aria-labelledby="open-h">
+      <div class="sec-intro">
+        <h2 id="open-h">Live dispatch board</h2>
+        <p>Every entry below is synchronised directly from public GitHub repositories with branch protection active. Browse current specifications here, or claim them directly inside your own terminal session.</p>
+      </div>
+      <ul class="rows">
+@@ROWS@@
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="projects.html">Filter all @@COUNT@@ listed tasks by allowance</a>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="cell" id="donors">
+        <h2>How a donated cycle runs on your machine</h2>
+        <p class="sub" style="margin-top:12px">You never hand over an API key, authorize a third-party cloud runner, or remember to check a dashboard. Your agent talks straight to GitHub through your existing CLI login.</p>
+        <ol class="schedule-list">
+          <li>
+            <span class="schedule-time">T − 24 hours</span>
+            <div class="schedule-body">
+              <h3>Single end-of-week prompt</h3>
+              <p>The plugin reads your local reset timestamp, asks once whether to donate a slice of your remainder, and stays quiet until next week if you decline.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">2-hour lease</span>
+            <div class="schedule-body">
+              <h3>Claimed in public on GitHub</h3>
+              <p>Picking an offer posts a structured lease comment from your GitHub account, renewed by thirty-minute heartbeats and bounded by your reset time.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Checkpoints</span>
+            <div class="schedule-body">
+              <h3>Clean relay across contributors</h3>
+              <p>If your weekly allowance runs out mid-feature, your agent records passing tests and commit state on a draft PR so the next donor resumes cleanly.</p>
+            </div>
+          </li>
+          <li>
+            <span class="schedule-time">Three gates</span>
+            <div class="schedule-body">
+              <h3>Tested, audited, and human-merged</h3>
+              <p>Automated acceptance tests and an independent AI review from a second donor must pass before a person at the non-profit presses merge.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="cell alum" id="nonprofits">
+        <h2>Governance for non-profits and civic associations</h2>
+        <p class="sub" style="margin-top:12px">Charities keep their own GitHub repositories—open-source or private in-house tools—without adopting another project tracker. Install the GitHub App, protect your default branch, and label issues <code>agent-ready</code>.</p>
+        <p class="sub">An optional three-line policy file lets you tune how many open pull requests your maintainers are willing to hold at any moment:</p>
+        <pre style="background:var(--white);border:1.5px solid var(--line);margin:20px 0"># .github/probonocode.yml (optional overrides)
+max_open_prs: 2
+label: agent-ready
+merge: people_only</pre>
+        <p class="sub">If an issue describes a clear operational problem without formal acceptance criteria, the first donor’s agent drafts testable criteria at the start of its lease for your team to review alongside the code.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="nonprofits.html#apply">Onboard a non-profit repository</a>
+          <a class="btn" href="how-it-works.html#trust">Read security architecture</a>
         </div>
       </div>
-      <div class="status">
-        <span class="mono">pre-launch</span>
-        <p>No results yet, so we show none. During the pilot we publish one number, merged PRs per donated cycle, read straight from GitHub on the <a href="impact.html">impact page</a>.</p>
+    </section>
+
+    <section class="grid-2" id="install">
+      <div class="cell">
+        <h2>Add the plugin in two minutes</h2>
+        <p class="sub" style="margin-top:12px">Requires Node.js 20 or newer and the GitHub CLI authenticated on your workstation (<code>gh auth login</code>).</p>
+        <p style="font-weight:700;margin:20px 0 6px">Claude Code (Pro, Max, and Ultra)</p>
+        <div class="cmd"><code id="cmd-claude">/plugin install pro-bono-code --marketplace krautdawg/probonocode</code><button type="button" data-copy="#cmd-claude">Copy</button></div>
+        <p style="font-weight:700;margin:18px 0 6px">OpenAI Codex CLI</p>
+        <div class="cmd"><code id="cmd-codex">codex plugin marketplace add krautdawg/probonocode && codex plugin add pro-bono-code@probonocode</code><button type="button" data-copy="#cmd-codex">Copy</button></div>
+        <p class="sub" style="font-size:var(--t-sm);margin-top:12px">Using an older Claude Code release or another stdio MCP client? See the complete <a href="install.html">setup manual</a>.</p>
       </div>
-    </div>
-  </section>
+
+      <div class="cell">
+        <h2>Corporate engineering teams &amp; audited impact</h2>
+        <p class="sub" style="margin-top:12px">We are extending the same zero-credential, GitHub-audited protocol to engineering organisations that want to dedicate unspent enterprise seats to skills-based corporate volunteering. <a href="https://github.com/krautdawg/probonocode/issues/new?labels=companies&amp;title=Corporate+volunteering">Register corporate interest on GitHub</a>.</p>
+        <p class="sub" style="margin-top:16px">Every completed contribution is tracked publicly by a single honest ratio—merged pull requests per donated weekly cycle—computed straight from GitHub records on our <a href="impact.html">live impact ledger</a>.</p>
+      </div>
+    </section>
